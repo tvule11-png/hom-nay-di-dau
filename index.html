@@ -1,0 +1,2738 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hôm nay đi đâu — Máy Gacha Hẹn Hò & Tụ Tập</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Bảng màu mặc định: 💕 Tình yêu */
+      --sky-c1: #ffe4ef;
+      --sky-c2: #ffd1e6;
+      --sky-c3: #f2dcff;
+      --sky-c4: #ffe8d6;
+      --accent-primary: #ec4899;
+      --accent-secondary: #8b5cf6;
+      --accent-warm: #f43f5e;
+      --machine-body-1: #fff6fa;
+      --machine-body-2: #ffd9ea;
+      --machine-trim: #f5b942;
+      --machine-trim-dark: #d18717;
+      --text-main: #3a2235;
+      --text-muted: #785970;
+      --cloud-bg: rgba(255, 255, 255, 0.88);
+      --cloud-border: rgba(255, 255, 255, 0.96);
+      --cloud-shadow: 0 22px 48px -14px rgba(162, 78, 128, 0.24), 0 8px 20px -6px rgba(236, 72, 153, 0.12);
+    }
+
+    body.mode-friends {
+      /* Bảng màu chế độ: 🥳 Bạn bè */
+      --sky-c1: #dcf2ff;
+      --sky-c2: #d6f5ec;
+      --sky-c3: #fff2d1;
+      --sky-c4: #e6e9ff;
+      --accent-primary: #0ea5e9;
+      --accent-secondary: #10b981;
+      --accent-warm: #f59e0b;
+      --machine-body-1: #f2fbff;
+      --machine-body-2: #cceeff;
+      --machine-trim: #f5b942;
+      --machine-trim-dark: #c98014;
+      --text-main: #1d3447;
+      --text-muted: #506f87;
+      --cloud-bg: rgba(255, 255, 255, 0.9);
+      --cloud-shadow: 0 22px 48px -14px rgba(14, 116, 144, 0.22), 0 8px 20px -6px rgba(14, 165, 233, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Be Vietnam Pro', 'Quicksand', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(155deg, var(--sky-c1) 0%, var(--sky-c2) 34%, var(--sky-c3) 68%, var(--sky-c4) 100%);
+      transition: background 0.85s ease, color 0.45s ease;
+    }
+
+    /* ================= BẦU TRỜI MÂY ĐUNG ĐƯA, TIM/SAO BAY & SAO BĂNG ================= */
+    .sky-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sky-sun-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: 0.6;
+      transition: background 0.85s ease;
+    }
+    .sky-sun-glow.g1 {
+      width: 55vw;
+      height: 55vw;
+      max-width: 660px;
+      max-height: 660px;
+      top: -14%;
+      left: -10%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(255, 196, 224, 0.45));
+    }
+    .sky-sun-glow.g2 {
+      width: 50vw;
+      height: 50vw;
+      max-width: 600px;
+      max-height: 600px;
+      bottom: -16%;
+      right: -8%;
+      background: radial-gradient(circle, rgba(255, 236, 200, 0.85), rgba(216, 198, 255, 0.45));
+    }
+    body.mode-friends .sky-sun-glow.g1 {
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(147, 224, 255, 0.5));
+    }
+    body.mode-friends .sky-sun-glow.g2 {
+      background: radial-gradient(circle, rgba(254, 243, 199, 0.85), rgba(167, 243, 208, 0.48));
+    }
+
+    /* Các đám mây nhiều tầng trôi & đung đưa */
+    .sky-cloud {
+      position: absolute;
+      opacity: 0.86;
+      filter: drop-shadow(0 12px 24px rgba(175, 130, 165, 0.14));
+      animation: cloudDrift var(--cdur, 52s) linear infinite, cloudSway 6.2s ease-in-out infinite alternate;
+    }
+    @keyframes cloudDrift {
+      0% { transform: translateX(-28vw); }
+      100% { transform: translateX(118vw); }
+    }
+    @keyframes cloudSway {
+      0% { margin-top: 0px; }
+      100% { margin-top: 14px; }
+    }
+
+    /* Hạt trái tim / ngôi sao bay lên */
+    .sky-floaters {
+      position: absolute;
+      inset: 0;
+    }
+    .sky-floater-item {
+      position: absolute;
+      bottom: -36px;
+      font-size: var(--fsz, 16px);
+      opacity: 0;
+      animation: floatSkyUp var(--fdur, 13s) ease-in-out infinite;
+      animation-delay: var(--fdelay, 0s);
+      filter: drop-shadow(0 4px 10px rgba(236, 72, 153, 0.24));
+    }
+    @keyframes floatSkyUp {
+      0% { transform: translateY(0) translateX(0) scale(0.75) rotate(-8deg); opacity: 0; }
+      16% { opacity: 0.76; }
+      54% { transform: translateY(-54vh) translateX(18px) scale(1.04) rotate(8deg); opacity: 0.68; }
+      100% { transform: translateY(-108vh) translateX(-14px) scale(0.85) rotate(-6deg); opacity: 0; }
+    }
+
+    /* Sao băng lướt nhẹ */
+    .shooting-star {
+      position: absolute;
+      width: 115px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0));
+      border-radius: 999px;
+      opacity: 0;
+      transform: rotate(-28deg);
+      animation: shootingStarAnim 9.5s ease-in-out infinite;
+    }
+    .shooting-star::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: -2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 12px #ffffff, 0 0 20px #ffd6ec;
+    }
+    @keyframes shootingStarAnim {
+      0%, 74% { opacity: 0; transform: translate(0, 0) rotate(-28deg); }
+      78% { opacity: 0.95; }
+      88% { opacity: 0; transform: translate(-340px, 185px) rotate(-28deg); }
+      100% { opacity: 0; }
+    }
+
+    /* ================= KHUNG BỐ CỤC CHÍNH ================= */
+    .app-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 980px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 14px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Thanh đầu trang gọn gàng: Tên app bên trái, Danh sách & Yêu thích bên phải */
+    .top-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--cloud-border);
+      border-radius: 999px;
+      padding: 8px 12px 8px 18px;
+      box-shadow: 0 10px 30px -12px rgba(120, 75, 110, 0.16);
+    }
+
+    .brand-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-icon {
+      font-size: 1.25rem;
+      display: inline-block;
+      animation: cloudBob 3.2s ease-in-out infinite alternate;
+    }
+    .brand-text {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-pill-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text-main);
+      font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px -6px rgba(110, 70, 100, 0.18);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+    .header-pill-btn:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -6px rgba(110, 70, 100, 0.22);
+    }
+    .header-pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .fav-count-pill {
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      line-height: 1.35;
+    }
+
+    /* Thanh chuyển đổi chế độ 💕 Tình yêu & 🥳 Bạn bè */
+    .mode-bar {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 5px;
+      box-shadow: 0 8px 22px -8px rgba(120, 75, 110, 0.16);
+    }
+
+    .mode-switch-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+    }
+    .mode-switch-btn:hover {
+      color: var(--text-main);
+    }
+    .mode-switch-btn.is-active-love {
+      background: linear-gradient(135deg, #ff7eb3 0%, #ec4899 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 18px -4px rgba(236, 72, 153, 0.52);
+    }
+    .mode-switch-btn.is-active-friends {
+      background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 18px -4px rgba(14, 165, 233, 0.5);
+    }
+
+    /* Bộ lọc nhóm con & Khu vực */
+    .filters-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .subgroup-row, .region-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .subgroup-chip {
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      color: var(--text-main);
+      font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px -6px rgba(120, 75, 110, 0.14);
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .subgroup-chip:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+    }
+    .subgroup-chip.is-active {
+      background: #ffffff;
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      box-shadow: 0 10px 22px -6px rgba(236, 72, 153, 0.28);
+      transform: translateY(-1px) scale(1.03);
+    }
+    body.mode-friends .subgroup-chip.is-active {
+      box-shadow: 0 10px 22px -6px rgba(14, 165, 233, 0.28);
+    }
+
+    /* Hiệu ứng icon riêng từng nhóm */
+    .fx-purple-heart {
+      display: inline-block;
+      animation: purpleHeartFloat 2.3s ease-in-out infinite;
+      filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.68));
+    }
+    @keyframes purpleHeartFloat {
+      0%, 100% { transform: translateY(0) scale(1) rotate(-5deg); }
+      50% { transform: translateY(-3px) scale(1.18) rotate(6deg); }
+    }
+
+    .fx-red-heart {
+      display: inline-block;
+      animation: redHeartPulse 1.4s ease-in-out infinite;
+      filter: drop-shadow(0 0 7px rgba(244, 63, 94, 0.72));
+    }
+    @keyframes redHeartPulse {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.25); }
+      34% { transform: scale(0.97); }
+      52% { transform: scale(1.18); }
+    }
+
+    .fx-party-fire {
+      display: inline-block;
+      animation: partyPulse 1.25s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.62));
+    }
+    @keyframes partyPulse {
+      0% { transform: scale(0.95) rotate(-5deg); }
+      100% { transform: scale(1.16) rotate(6deg); }
+    }
+
+    .fx-chill-bowl {
+      display: inline-block;
+      animation: chillFloat 2.2s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.5));
+    }
+    @keyframes chillFloat {
+      0% { transform: translateY(0) rotate(-3deg); }
+      100% { transform: translateY(-3px) rotate(4deg); }
+    }
+
+    .region-chip {
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.58);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .region-chip:hover {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main);
+    }
+    .region-chip.is-active {
+      background: var(--text-main);
+      color: #ffffff;
+      border-color: var(--text-main);
+    }
+
+    /* ================= SÂN KHẤU MÁY GACHA 3D ================= */
+    .gacha-arena {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 445px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 0 14px;
+    }
+
+    .machine-back-aura {
+      position: absolute;
+      width: 345px;
+      height: 345px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 182, 219, 0.45) 46%, transparent 74%);
+      filter: blur(18px);
+      z-index: 0;
+      pointer-events: none;
+      transition: transform 0.35s ease, background 0.85s ease;
+    }
+    body.mode-friends .machine-back-aura {
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(125, 211, 252, 0.45) 46%, transparent 74%);
+    }
+
+    .gacha-machine-3d {
+      position: relative;
+      z-index: 2;
+      width: min(312px, 86vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+    }
+
+    /* Giai đoạn 1 (0-550ms): Rung lắc tích năng lượng & thả xu */
+    .gacha-machine-3d.spin-stage-1 {
+      animation: machineShakeAnticipate 0.55s ease-in-out;
+    }
+    .gacha-machine-3d.spin-stage-1 .machine-back-aura {
+      transform: scale(1.22);
+    }
+    @keyframes machineShakeAnticipate {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-4px, -2px) rotate(-1.6deg); }
+      30% { transform: translate(5px, -3px) rotate(1.8deg); }
+      45% { transform: translate(-6px, 1px) rotate(-2.2deg); }
+      60% { transform: translate(6px, -2px) rotate(2.2deg); }
+      75% { transform: translate(-4px, 2px) rotate(-1.5deg); }
+      90% { transform: translate(3px, -1px) rotate(1deg); }
+    }
+
+    /* Giai đoạn 2 (550-1150ms): Xoáy lốc & bật nảy */
+    .gacha-machine-3d.spin-stage-2 {
+      animation: machineVortexBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .gacha-machine-3d.spin-stage-2 .machine-back-aura {
+      transform: scale(1.36);
+    }
+    @keyframes machineVortexBounce {
+      0% { transform: scale(1); }
+      32% { transform: scale(0.95, 1.06) translateY(-9px); }
+      68% { transform: scale(1.04, 0.97) translateY(2px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    /* Chóp vương miện vàng trên đỉnh lồng cầu */
+    .dome-crown {
+      position: relative;
+      width: 114px;
+      height: 28px;
+      margin-bottom: -10px;
+      border-radius: 999px 999px 14px 14px;
+      background: linear-gradient(180deg, #ffe596 0%, var(--machine-trim) 62%, var(--machine-trim-dark) 100%);
+      border: 2px solid #fff9e6;
+      box-shadow: 0 6px 16px rgba(209, 135, 23, 0.34), inset 0 3px 6px rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+    .dome-crown-icon {
+      font-size: 14px;
+      filter: drop-shadow(0 2px 4px rgba(170, 85, 15, 0.35));
+    }
+
+    /* Lồng cầu thủy tinh 3D */
+    .glass-sphere {
+      position: relative;
+      width: 248px;
+      height: 224px;
+      border-radius: 50% 50% 44% 44% / 54% 54% 42% 42%;
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.36) 28%, rgba(255, 240, 250, 0.24) 68%, rgba(215, 178, 225, 0.44) 100%);
+      border: 3.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 18px 36px -10px rgba(130, 80, 120, 0.25),
+        inset 0 -16px 28px rgba(220, 175, 215, 0.35),
+        inset 12px 14px 24px rgba(255, 255, 255, 0.88);
+      overflow: hidden;
+      z-index: 3;
+    }
+    body.mode-friends .glass-sphere {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.38) 28%, rgba(224, 246, 255, 0.28) 68%, rgba(165, 220, 248, 0.44) 100%);
+      box-shadow:
+        0 18px 36px -10px rgba(14, 116, 144, 0.24),
+        inset 0 -16px 28px rgba(147, 215, 245, 0.36),
+        inset 12px 14px 24px rgba(255, 255, 255, 0.88);
+    }
+
+    .sphere-glare {
+      position: absolute;
+      top: 15px;
+      left: 26px;
+      width: 64px;
+      height: 106px;
+      border-radius: 50%;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 76%);
+      transform: rotate(-22deg);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .vortex-light-rays {
+      position: absolute;
+      inset: -32%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(255, 242, 178, 0.76) 28deg,
+        transparent 58deg,
+        rgba(255, 196, 232, 0.68) 120deg,
+        transparent 155deg,
+        rgba(196, 236, 255, 0.72) 225deg,
+        transparent 270deg,
+        rgba(255, 238, 170, 0.78) 325deg,
+        transparent 360deg
+      );
+      opacity: 0;
+      pointer-events: none;
+      z-index: 4;
+      transition: opacity 0.22s ease;
+    }
+    .gacha-machine-3d.spin-stage-1 .vortex-light-rays,
+    .gacha-machine-3d.spin-stage-2 .vortex-light-rays {
+      opacity: 1;
+      animation: rotateRays 0.95s linear infinite;
+    }
+    @keyframes rotateRays {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Các viên nang màu sắc bên trong lồng cầu */
+    .inner-capsules {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+
+    .gacha-capsule {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      left: var(--cx, 50%);
+      top: var(--cy, 62%);
+      transform: translate(-50%, -50%) rotate(var(--crot, 0deg));
+      background: linear-gradient(180deg, var(--ccolor, #ff85b3) 0% 49%, rgba(255, 255, 255, 0.94) 49% 53%, #fffdf9 53% 100%);
+      box-shadow:
+        inset -4px -5px 9px rgba(80, 45, 75, 0.22),
+        inset 3px 4px 7px rgba(255, 255, 255, 0.88),
+        0 5px 10px rgba(90, 55, 85, 0.2);
+    }
+    .gacha-capsule::after {
+      content: '';
+      position: absolute;
+      top: 5px;
+      left: 7px;
+      width: 11px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      transform: rotate(-25deg);
+    }
+
+    .gacha-machine-3d.spin-stage-1 .gacha-capsule {
+      animation: capsuleShakeStage1 0.2s ease-in-out infinite alternate;
+    }
+    .gacha-machine-3d.spin-stage-2 .gacha-capsule {
+      animation: capsuleVortexStage2 0.52s cubic-bezier(0.36, 0, 0.66, -0.56) infinite alternate;
+    }
+    @keyframes capsuleShakeStage1 {
+      0% { transform: translate(-50%, -50%) translate(-3px, 2px) rotate(calc(var(--crot, 0deg) - 15deg)); }
+      100% { transform: translate(-50%, -50%) translate(3px, -3px) rotate(calc(var(--crot, 0deg) + 16deg)); }
+    }
+    @keyframes capsuleVortexStage2 {
+      0% { transform: translate(-50%, -50%) translate(0, 0) rotate(var(--crot, 0deg)) scale(1); }
+      50% { transform: translate(-50%, -50%) translate(var(--vx, 28px), var(--vy, -60px)) rotate(calc(var(--crot, 0deg) + 195deg)) scale(1.08); }
+      100% { transform: translate(-50%, -50%) translate(var(--vx2, -26px), var(--vy2, -44px)) rotate(calc(var(--crot, 0deg) + 360deg)) scale(0.95); }
+    }
+
+    /* Vòng cổ LED vàng ánh kim */
+    .led-collar {
+      position: relative;
+      width: 226px;
+      height: 22px;
+      margin-top: -12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e59a24 0%, #ffe699 32%, #f7b83c 65%, #d68918 100%);
+      border: 2px solid #fff9e6;
+      box-shadow: 0 6px 14px rgba(185, 118, 22, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      padding: 0 14px;
+      z-index: 4;
+    }
+    .led-bulb {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 8px #ffffff, 0 0 12px #ffef99;
+      animation: bulbTwinkle 1.4s ease-in-out infinite alternate;
+    }
+    .led-bulb:nth-child(even) { animation-delay: 0.7s; }
+    .gacha-machine-3d.spin-stage-2 .led-bulb {
+      animation-duration: 0.14s;
+    }
+    @keyframes bulbTwinkle {
+      0% { opacity: 0.45; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1.22); }
+    }
+
+    /* Thân dưới máy Gacha 3D */
+    .machine-chassis {
+      position: relative;
+      width: 264px;
+      margin-top: -6px;
+      padding: 20px 18px 18px;
+      border-radius: 26px 26px 38px 38px;
+      background: linear-gradient(160deg, var(--machine-body-1) 0%, var(--machine-body-2) 100%);
+      border: 3px solid #ffffff;
+      box-shadow:
+        0 24px 44px -14px rgba(115, 65, 105, 0.32),
+        inset 0 -10px 22px rgba(210, 155, 190, 0.25),
+        inset 0 4px 12px rgba(255, 255, 255, 0.96);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      z-index: 3;
+      transition: background 0.85s ease;
+    }
+
+    .control-deck {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      border-radius: 20px;
+      padding: 10px 12px;
+      box-shadow: inset 0 2px 6px rgba(150, 105, 135, 0.12);
+    }
+
+    /* Khe bỏ xu + Đồng xu vàng trái tim/ngôi sao */
+    .coin-slot-box {
+      position: relative;
+      width: 44px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ffe9a8, #f3b43b);
+      border: 2px solid #fffdf5;
+      box-shadow: 0 4px 10px rgba(185, 120, 20, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .coin-opening {
+      width: 6px;
+      height: 28px;
+      border-radius: 999px;
+      background: #4b2e16;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
+    }
+    .gold-coin-drop {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff7c8, #f5b942 65%, #c98014 100%);
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(212, 140, 28, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      transform: translateX(-50%) scale(0);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .gacha-machine-3d.spin-stage-1 .gold-coin-drop {
+      animation: dropGoldCoin 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes dropGoldCoin {
+      0% { transform: translateX(-50%) translateY(-20px) scale(1.12); opacity: 1; }
+      65% { transform: translateX(-50%) translateY(14px) scale(0.96) rotateY(180deg); opacity: 1; }
+      100% { transform: translateX(-50%) translateY(28px) scale(0.3); opacity: 0; }
+    }
+
+    /* Cần vặn xoay 360 độ */
+    .rotary-crank {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff, #f2e4ee 75%, #dfc5d8 100%);
+      border: 3px solid var(--machine-trim);
+      box-shadow: 0 6px 14px rgba(130, 85, 115, 0.22), inset 0 2px 5px #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .crank-handle {
+      width: 48px;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffe394 0%, var(--machine-trim) 60%, var(--machine-trim-dark) 100%);
+      border: 1.5px solid #fffdf5;
+      box-shadow: 0 3px 6px rgba(160, 95, 15, 0.32);
+    }
+    .gacha-machine-3d.spin-stage-1 .crank-handle,
+    .gacha-machine-3d.spin-stage-2 .crank-handle {
+      animation: rotateCrank360 0.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+    }
+    @keyframes rotateCrank360 {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Cửa thả viên nang */
+    .dispenser-chute {
+      position: relative;
+      width: 56px;
+      height: 54px;
+      border-radius: 16px 16px 20px 20px;
+      background: linear-gradient(180deg, #3c2638 0%, #5b3b55 100%);
+      border: 2.5px solid #ffffff;
+      box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+    .dispenser-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 62%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(240, 222, 236, 0.78));
+      border-bottom: 2px solid var(--machine-trim);
+      transform-origin: top center;
+      transition: transform 0.25s ease;
+    }
+    .gacha-machine-3d.spin-stage-2 .dispenser-flap {
+      transform: rotateX(72deg);
+    }
+
+    /* NÚT BẤM DUY NHẤT TRÊN MÁY: "Mở" */
+    .main-open-btn {
+      width: 100%;
+      height: 54px;
+      border-radius: 999px;
+      border: 2.5px solid #ffffff;
+      background: linear-gradient(135deg, #ff7eb3 0%, #ec4899 52%, #d946ef 100%);
+      color: #ffffff;
+      font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+      font-size: 1.26rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow:
+        0 12px 26px -6px rgba(236, 72, 153, 0.58),
+        inset 0 3px 6px rgba(255, 255, 255, 0.55);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    body.mode-friends .main-open-btn {
+      background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 52%, #10b981 100%);
+      box-shadow:
+        0 12px 26px -6px rgba(14, 165, 233, 0.54),
+        inset 0 3px 6px rgba(255, 255, 255, 0.55);
+    }
+    .main-open-btn:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.04);
+    }
+    .main-open-btn:active:not(:disabled) {
+      transform: translateY(2px) scale(0.97);
+    }
+    .main-open-btn:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    .machine-legs {
+      width: 224px;
+      display: flex;
+      justify-content: space-between;
+      margin-top: -6px;
+      z-index: 2;
+    }
+    .machine-leg {
+      width: 44px;
+      height: 14px;
+      border-radius: 0 0 14px 14px;
+      background: linear-gradient(180deg, var(--machine-trim), var(--machine-trim-dark));
+      border: 1.5px solid #fff7dc;
+    }
+
+    /* ================= HIỆU ỨNG BUNG VIÊN NANG & CHỚP SÁNG ================= */
+    .eject-capsule-fx {
+      position: fixed;
+      left: 50%;
+      top: 52%;
+      width: 76px;
+      height: 76px;
+      margin-left: -38px;
+      margin-top: -38px;
+      z-index: 26;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.2);
+    }
+    .eject-capsule-fx.is-active {
+      animation: capsuleCrackOpen 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes capsuleCrackOpen {
+      0% { opacity: 1; transform: translateY(65px) scale(0.28) rotate(-30deg); }
+      48% { opacity: 1; transform: translateY(-18px) scale(1.25) rotate(12deg); }
+      76% { opacity: 1; transform: translateY(-24px) scale(1.42) rotate(0deg); filter: brightness(1.4); }
+      100% { opacity: 0; transform: translateY(-30px) scale(1.9); filter: brightness(2); }
+    }
+
+    .cap-shell-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 76px;
+      height: 38px;
+      border-radius: 38px 38px 4px 4px;
+      background: linear-gradient(135deg, #ff85b3, #ec4899);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 0 24px rgba(236, 72, 153, 0.7);
+    }
+    body.mode-friends .cap-shell-top {
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      box-shadow: 0 0 24px rgba(14, 165, 233, 0.7);
+    }
+    .cap-shell-bot {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 76px;
+      height: 38px;
+      border-radius: 4px 4px 38px 38px;
+      background: linear-gradient(180deg, #ffffff, #fff2d6);
+      border: 2.5px solid #ffffff;
+    }
+    .eject-capsule-fx.is-active .cap-shell-top {
+      animation: shellSplitTop 0.52s ease-out forwards;
+    }
+    .eject-capsule-fx.is-active .cap-shell-bot {
+      animation: shellSplitBot 0.52s ease-out forwards;
+    }
+    @keyframes shellSplitTop {
+      0%, 45% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translate(-18px, -26px) rotate(-28deg); }
+    }
+    @keyframes shellSplitBot {
+      0%, 45% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translate(18px, 24px) rotate(24deg); }
+    }
+
+    .radial-burst-flash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.96) 0%, rgba(255, 225, 244, 0.55) 45%, transparent 75%);
+      z-index: 25;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .radial-burst-flash.is-active {
+      animation: radialFlashAnim 0.55s ease-out forwards;
+    }
+    @keyframes radialFlashAnim {
+      0% { opacity: 0; transform: scale(0.5); }
+      35% { opacity: 0.92; transform: scale(1.05); }
+      100% { opacity: 0; transform: scale(1.3); }
+    }
+
+    .explosion-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 27;
+      overflow: hidden;
+    }
+    .explosion-spark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      font-size: 19px;
+      pointer-events: none;
+      animation: sparkFlyOut 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes sparkFlyOut {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+      75% { opacity: 1; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--ex)), calc(-50% + var(--ey))) scale(1.18) rotate(var(--erot)); }
+    }
+
+    /* ================= THẺ KẾT QUẢ BỒNG BỀNH NHƯ ĐÁM MÂY ================= */
+    @keyframes cloudBob {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-7px); }
+    }
+
+    @keyframes cloudRevealIn {
+      0% { opacity: 0; transform: translateY(34px) scale(0.85); }
+      100% { opacity: 1; transform: translateY(0px) scale(1); }
+    }
+
+    .result-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 32;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(65, 38, 60, 0.25);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .result-backdrop.is-open {
+      display: flex;
+    }
+
+    .result-cloud-card {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(175deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 248, 253, 0.93) 100%);
+      border: 2.5px solid #ffffff;
+      border-radius: 32px;
+      padding: 22px 22px 20px;
+      box-shadow: var(--cloud-shadow), inset 0 4px 14px rgba(255, 255, 255, 1);
+      animation: cloudRevealIn 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, cloudBob 4.2s ease-in-out 0.52s infinite alternate;
+    }
+    body.mode-friends .result-cloud-card {
+      background: linear-gradient(175deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 252, 255, 0.94) 100%);
+    }
+
+    .res-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: #fdf2f8;
+      color: #db2777;
+      border: 1.5px solid #fbcfe8;
+    }
+    .badge-pill.b-purple {
+      background: #f5f3ff;
+      color: #7c3aed;
+      border-color: #ddd6fe;
+    }
+    .badge-pill.b-fire {
+      background: #fff7ed;
+      color: #ea580c;
+      border-color: #fed7aa;
+    }
+    .badge-pill.b-chill {
+      background: #ecfdf5;
+      color: #059669;
+      border-color: #a7f3d0;
+    }
+
+    .res-header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .icon-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1.5px solid #f1e4ee;
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .icon-circle-btn:hover {
+      background: #fdf2f8;
+      color: var(--text-main);
+      transform: scale(1.06);
+    }
+    .icon-circle-btn.is-faved {
+      background: #fff1f5;
+      border-color: #fda4af;
+      color: #e11d48;
+    }
+
+    .res-hero {
+      text-align: center;
+      padding: 4px 4px 14px;
+    }
+    .res-activity-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 10px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #fff5fa, #ffe4f1);
+      border: 2px solid #ffffff;
+      box-shadow: 0 10px 22px -8px rgba(236, 72, 153, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.15rem;
+      animation: cloudBob 2.8s ease-in-out infinite alternate;
+    }
+    body.mode-friends .res-activity-icon {
+      background: linear-gradient(145deg, #f0f9ff, #dff5ff);
+      box-shadow: 0 10px 22px -8px rgba(14, 165, 233, 0.28);
+    }
+
+    .res-title {
+      font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin: 0 0 6px;
+      color: var(--text-main);
+      line-height: 1.28;
+    }
+    .res-desc {
+      font-size: 0.92rem;
+      line-height: 1.52;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Hộp 📍 Địa điểm bồng bềnh */
+    .location-cloud-box {
+      background: rgba(250, 246, 252, 0.88);
+      border: 1.5px solid #ffffff;
+      border-radius: 26px;
+      padding: 14px 15px;
+      box-shadow: 0 8px 20px -10px rgba(120, 75, 110, 0.16), inset 0 2px 6px rgba(255, 255, 255, 0.95);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    body.mode-friends .location-cloud-box {
+      background: rgba(242, 250, 255, 0.9);
+    }
+
+    .loc-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .loc-box-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .loc-maps-search-link {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      text-decoration: none;
+    }
+    .loc-maps-search-link:hover {
+      text-decoration: underline;
+    }
+
+    .venue-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .venue-link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid rgba(230, 215, 230, 0.9);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .venue-link-chip:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-primary);
+      box-shadow: 0 6px 14px -6px rgba(236, 72, 153, 0.28);
+    }
+    .venue-link-chip.is-highlighted {
+      background: linear-gradient(135deg, #fff1f7, #ffe4f0);
+      border-color: rgba(236, 72, 153, 0.45);
+      color: #be185d;
+      font-weight: 700;
+    }
+    body.mode-friends .venue-link-chip.is-highlighted {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border-color: rgba(14, 165, 233, 0.45);
+      color: #0369a1;
+    }
+
+    .custom-spot-input {
+      width: 100%;
+      border: 1.5px solid rgba(230, 215, 230, 0.92);
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .custom-spot-input:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .res-footer-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-open-next {
+      flex: 1.3;
+      height: 48px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      background: linear-gradient(135deg, #ff7eb3 0%, #ec4899 100%);
+      color: #ffffff;
+      font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+      font-size: 1.04rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 22px -6px rgba(236, 72, 153, 0.52);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    body.mode-friends .btn-open-next {
+      background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+      box-shadow: 0 10px 22px -6px rgba(14, 165, 233, 0.48);
+    }
+    .btn-open-next:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .btn-view-list {
+      flex: 1;
+      height: 48px;
+      border-radius: 999px;
+      border: 1.5px solid #edd9e6;
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .btn-view-list:hover {
+      background: #fdf2f8;
+      transform: translateY(-1px);
+    }
+
+    /* ================= MODAL DANH SÁCH & YÊU THÍCH ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 42;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(55, 32, 52, 0.32);
+      backdrop-filter: blur(9px);
+      -webkit-backdrop-filter: blur(9px);
+    }
+    .modal-overlay.is-open {
+      display: flex;
+    }
+
+    .modal-cloud-box {
+      width: 100%;
+      max-width: 860px;
+      max-height: 88vh;
+      background: linear-gradient(175deg, rgba(255, 255, 255, 0.97) 0%, rgba(253, 247, 252, 0.95) 100%);
+      border: 2.5px solid #ffffff;
+      border-radius: 32px;
+      padding: 20px 20px 18px;
+      box-shadow: 0 28px 64px -15px rgba(110, 60, 95, 0.34);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: cloudRevealIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .modal-heading {
+      margin: 0;
+      font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .modal-mode-tabs {
+      display: inline-flex;
+      align-items: center;
+      background: #f4eaf1;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .modal-tab-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .modal-tab-pill.is-active {
+      background: #ffffff;
+      color: var(--accent-primary);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Thanh tìm kiếm có nút xóa nhanh */
+    .modal-search-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .modal-search-field {
+      width: 100%;
+      border: 1.5px solid #ead8e5;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 9px 38px 9px 16px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .modal-search-field:focus {
+      border-color: var(--accent-primary);
+    }
+    .clear-search-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 50%;
+      background: #f3e6ef;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .clear-search-btn.is-visible {
+      display: inline-flex;
+    }
+
+    .modal-filters-area {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .modal-chip-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Lưới thẻ mây trong Danh sách */
+    .modal-cards-grid {
+      flex: 1;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      padding: 2px 4px 6px 2px;
+    }
+
+    .list-cloud-card {
+      background: var(--cloud-bg);
+      border: 1.5px solid #ffffff;
+      border-radius: 26px;
+      padding: 14px 15px;
+      box-shadow: 0 10px 24px -10px rgba(130, 80, 115, 0.16), inset 0 2px 6px rgba(255, 255, 255, 0.95);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      animation: cloudRevealIn 0.35s ease-out backwards;
+      animation-delay: var(--stagger, 0ms);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .list-cloud-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-primary);
+      box-shadow: 0 16px 32px -10px rgba(130, 80, 115, 0.22);
+    }
+
+    .lcc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .lcc-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .lcc-region-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #f6eff4;
+      color: var(--text-muted);
+    }
+    .lcc-fav-btn {
+      border: 1px solid #f0dfe9;
+      background: #ffffff;
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .lcc-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .lcc-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #fff5fa, #ffe6f2);
+      border: 1.5px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+    .lcc-title {
+      margin: 0 0 3px;
+      font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+    .lcc-desc {
+      margin: 0;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .lcc-venues {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .lcc-venue-chip {
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #ecdce7;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+    .lcc-venue-chip:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .lcc-custom-note {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      background: #fdf2f8;
+      padding: 5px 10px;
+      border-radius: 12px;
+    }
+
+    .lcc-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .lcc-choose-btn {
+      border: none;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+      font-family: 'Quicksand', 'Be Vietnam Pro', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .lcc-choose-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    @media (max-width: 600px) {
+      .brand-title {
+        font-size: 1.05rem;
+      }
+      .header-pill-btn {
+        padding: 0 11px;
+        font-size: 0.78rem;
+        height: 35px;
+      }
+      .gacha-arena {
+        min-height: 410px;
+      }
+      .glass-sphere {
+        width: 226px;
+        height: 204px;
+      }
+      .machine-chassis {
+        width: 246px;
+      }
+      .result-cloud-card {
+        padding: 18px 16px;
+        border-radius: 26px;
+      }
+      .modal-cloud-box {
+        padding: 16px 14px;
+        border-radius: 26px;
+      }
+      .modal-cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Bầu trời mây đung đưa, trái tim/ngôi sao bay và sao băng -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-sun-glow g1"></div>
+    <div class="sky-sun-glow g2"></div>
+
+    <svg class="sky-cloud" style="top: 7%; left: 0; width: 215px; --cdur: 56s;" viewBox="0 0 220 90" fill="none">
+      <path d="M44 74H178C196 74 210 60 210 43C210 27 198 14 182 12C175 4 164 0 152 0C134 0 119 10 113 24C107 20 100 18 92 18C75 18 61 30 58 46C55 45 51 44 47 44C29 44 15 58 15 74H44Z" fill="white" fill-opacity="0.84"/>
+    </svg>
+    <svg class="sky-cloud" style="top: 23%; left: 0; width: 175px; --cdur: 45s; animation-delay: -19s;" viewBox="0 0 220 90" fill="none">
+      <path d="M44 74H178C196 74 210 60 210 43C210 27 198 14 182 12C175 4 164 0 152 0C134 0 119 10 113 24C107 20 100 18 92 18C75 18 61 30 58 46C55 45 51 44 47 44C29 44 15 58 15 74H44Z" fill="white" fill-opacity="0.74"/>
+    </svg>
+    <svg class="sky-cloud" style="top: 63%; left: 0; width: 235px; --cdur: 62s; animation-delay: -32s;" viewBox="0 0 220 90" fill="none">
+      <path d="M44 74H178C196 74 210 60 210 43C210 27 198 14 182 12C175 4 164 0 152 0C134 0 119 10 113 24C107 20 100 18 92 18C75 18 61 30 58 46C55 45 51 44 47 44C29 44 15 58 15 74H44Z" fill="white" fill-opacity="0.8"/>
+    </svg>
+    <svg class="sky-cloud" style="top: 80%; left: 0; width: 185px; --cdur: 50s; animation-delay: -11s;" viewBox="0 0 220 90" fill="none">
+      <path d="M44 74H178C196 74 210 60 210 43C210 27 198 14 182 12C175 4 164 0 152 0C134 0 119 10 113 24C107 20 100 18 92 18C75 18 61 30 58 46C55 45 51 44 47 44C29 44 15 58 15 74H44Z" fill="white" fill-opacity="0.7"/>
+    </svg>
+
+    <div id="skyFloaters" class="sky-floaters"></div>
+    <div class="shooting-star" style="top: 13%; right: 12%;"></div>
+    <div class="shooting-star" style="top: 31%; right: 36%; animation-delay: 4.6s;"></div>
+  </div>
+
+  <!-- Giao diện ứng dụng chính -->
+  <div class="app-container">
+    <!-- Thanh đầu trang gọn gàng -->
+    <header class="top-header">
+      <h1 class="brand-title">
+        <span class="brand-icon" aria-hidden="true">☁️</span>
+        <span class="brand-text">Hôm nay đi đâu</span>
+      </h1>
+
+      <div class="header-actions">
+        <button id="openListBtn" type="button" class="header-pill-btn">
+          <span>📋 Danh sách</span>
+        </button>
+        <button id="openFavListBtn" type="button" class="header-pill-btn">
+          <span>💖 Yêu thích</span>
+          <span id="headerFavCount" class="fav-count-pill">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Thanh chuyển đổi 2 chế độ: Tình yêu & Bạn bè -->
+    <nav class="mode-bar" aria-label="Chọn chế độ">
+      <button id="btnModeLove" type="button" class="mode-switch-btn is-active-love">💕 Tình yêu</button>
+      <button id="btnModeFriends" type="button" class="mode-switch-btn">🥳 Bạn bè</button>
+    </nav>
+
+    <!-- Bộ lọc nhóm con & Khu vực -->
+    <section class="filters-stack" aria-label="Bộ lọc địa điểm">
+      <div id="subGroupRow" class="subgroup-row"></div>
+      <div id="regionRow" class="region-row"></div>
+    </section>
+
+    <!-- Sân khấu trung tâm: Máy Gacha 3D -->
+    <main class="gacha-arena">
+      <div class="machine-back-aura" aria-hidden="true"></div>
+
+      <div id="gachaMachine3d" class="gacha-machine-3d">
+        <div class="dome-crown" aria-hidden="true">
+          <span id="crownGemIcon" class="dome-crown-icon">💖</span>
+        </div>
+
+        <div class="glass-sphere" aria-hidden="true">
+          <div class="sphere-glare"></div>
+          <div class="vortex-light-rays"></div>
+          <div id="innerCapsules" class="inner-capsules"></div>
+        </div>
+
+        <div class="led-collar" aria-hidden="true">
+          <span class="led-bulb"></span>
+          <span class="led-bulb"></span>
+          <span class="led-bulb"></span>
+          <span class="led-bulb"></span>
+          <span class="led-bulb"></span>
+          <span class="led-bulb"></span>
+        </div>
+
+        <div class="machine-chassis">
+          <div class="control-deck" aria-hidden="true">
+            <div class="coin-slot-box">
+              <div class="coin-opening"></div>
+              <div id="goldCoinIcon" class="gold-coin-drop">💛</div>
+            </div>
+
+            <div class="rotary-crank">
+              <div class="crank-handle"></div>
+            </div>
+
+            <div class="dispenser-chute">
+              <div class="dispenser-flap"></div>
+            </div>
+          </div>
+
+          <button id="btnOpenGacha" type="button" class="main-open-btn">Mở</button>
+        </div>
+
+        <div class="machine-legs" aria-hidden="true">
+          <div class="machine-leg"></div>
+          <div class="machine-leg"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Hiệu ứng viên nang bật ra & bung sáng -->
+  <div id="radialBurstFlash" class="radial-burst-flash" aria-hidden="true"></div>
+  <div id="ejectCapsuleFx" class="eject-capsule-fx" aria-hidden="true">
+    <div class="cap-shell-top"></div>
+    <div class="cap-shell-bot"></div>
+  </div>
+  <div id="explosionLayer" class="explosion-layer" aria-hidden="true"></div>
+
+  <!-- Thẻ kết quả bồng bềnh như đám mây -->
+  <div id="resultBackdrop" class="result-backdrop" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+    <article class="result-cloud-card">
+      <div class="res-header-row">
+        <span id="resBadgePill" class="badge-pill b-purple">💜 Mới quen</span>
+        <div class="res-header-right">
+          <button id="btnToggleFavRes" type="button" class="icon-circle-btn" aria-label="Lưu yêu thích">🤍</button>
+          <button id="btnCloseResult" type="button" class="icon-circle-btn" aria-label="Đóng thẻ">✕</button>
+        </div>
+      </div>
+
+      <div class="res-hero">
+        <div id="resActivityIcon" class="res-activity-icon">☕</div>
+        <h2 id="resTitle" class="res-title">Cafe date trò chuyện</h2>
+        <p id="resDesc" class="res-desc">Ngồi góc quán ấm áp nhâm nhi tách cà phê và bắt đầu những câu chuyện đầu tiên thật tự nhiên.</p>
+      </div>
+
+      <section class="location-cloud-box" aria-label="Địa điểm gợi ý">
+        <div class="loc-box-header">
+          <span class="loc-box-title">📍 Địa điểm</span>
+          <a id="locMapsGeneralLink" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="loc-maps-search-link">Tìm trên Google Maps ↗</a>
+        </div>
+
+        <div id="venuePillsWrap" class="venue-pills-wrap"></div>
+
+        <input
+          id="customSpotField"
+          type="text"
+          class="custom-spot-input"
+          placeholder="Tự ghi điểm hẹn riêng của bạn..."
+          maxlength="90"
+        />
+      </section>
+
+      <div class="res-footer-btns">
+        <button id="btnOpenNext" type="button" class="btn-open-next">Mở tiếp</button>
+        <button id="btnOpenListFromRes" type="button" class="btn-view-list">Xem danh sách</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Modal Danh sách ý tưởng & Yêu thích -->
+  <div id="listModalOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalHeadingTitle">
+    <div class="modal-cloud-box">
+      <div class="modal-top-bar">
+        <h2 id="modalHeadingTitle" class="modal-heading">📋 Danh sách ý tưởng</h2>
+
+        <div class="modal-mode-tabs">
+          <button id="modalTabLove" type="button" class="modal-tab-pill is-active">💕 Tình yêu</button>
+          <button id="modalTabFriends" type="button" class="modal-tab-pill">🥳 Bạn bè</button>
+          <button id="modalTabFavs" type="button" class="modal-tab-pill">💖 Yêu thích</button>
+        </div>
+
+        <button id="btnCloseListModal" type="button" class="icon-circle-btn" aria-label="Đóng danh sách">✕</button>
+      </div>
+
+      <div class="modal-search-wrap">
+        <input id="modalSearchInput" type="search" class="modal-search-field" placeholder="🔍 Tìm hoạt động, địa điểm, món ăn..." />
+        <button id="btnClearSearch" type="button" class="clear-search-btn" aria-label="Xóa tìm kiếm">✕</button>
+      </div>
+
+      <div id="modalFiltersArea" class="modal-filters-area">
+        <div id="modalSubGroupRow" class="modal-chip-row"></div>
+        <div id="modalRegionRow" class="modal-chip-row"></div>
+      </div>
+
+      <div id="modalCardsGrid" class="modal-cards-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. KHO DỮ LIỆU 175 Ý TƯỞNG HẸN HÒ (TÌNH YÊU) & TỤ TẬP (BẠN BÈ)
+       ========================================================================= */
+    const IDEAS_DB = [
+      // ==================== 💕 TÌNH YÊU — 💜 MỚI QUEN (56 ý tưởng) ====================
+      { id: 'lq01', mode: 'love', group: 'new', icon: '☕', type: 'cafe', title: 'Cafe date trò chuyện', desc: 'Ngồi góc quán ấm áp nhâm nhi tách cà phê và bắt đầu những câu chuyện đầu tiên thật tự nhiên.', venues: ['Loading Café — Hà Nội', 'OKKIO Caffe — TP.HCM', 'Tiệm Cà Phê Túi Mơ To — Đà Lạt', 'Faifo Coffee — Hội An'] },
+      { id: 'lq02', mode: 'love', group: 'new', icon: '🎬', type: 'cinema', title: 'Xem phim ghế đôi Sweetbox', desc: 'Cùng thưởng thức một bộ phim điện ảnh thật hay và bàn luận rôm rả ngay khi bước ra khỏi rạp.', venues: ['CGV Vincom Bà Triệu — Hà Nội', 'CGV Landmark 81 — TP.HCM', 'Cinestar Đà Lạt — Đà Lạt', 'CGV Vincom Plaza — Đà Nẵng'] },
+      { id: 'lq03', mode: 'love', group: 'new', icon: '🐠', type: 'aquarium', title: 'Dạo thủy cung ngắm đại dương', desc: 'Bước dưới đường hầm kính xanh thẳm ngắm đàn cá bơi lội như lạc vào thế giới cổ tích.', venues: ['Thủy cung Lotte World Tây Hồ — Hà Nội', 'Thủy cung Vinpearl Times City — Hà Nội', 'Thủy cung Trí Nguyên — Nha Trang', 'Khu du lịch Suối Tiên — TP.HCM'] },
+      { id: 'lq04', mode: 'love', group: 'new', icon: '🐱', type: 'pet', title: 'Cafe mèo & cún cưng', desc: 'Những bé thú cưng đáng yêu sẽ giúp cả hai xóa tan mọi ngại ngùng chỉ sau vài phút.', venues: ['Lizzy House Cat Cafe — Hà Nội', 'Katholic Cat Cafe — TP.HCM', 'Black Rock Garden — Đà Lạt', 'Paws & Coffee — Đà Nẵng'] },
+      { id: 'lq05', mode: 'love', group: 'new', icon: '🖼️', type: 'museum', title: 'Tham quan bảo tàng mỹ thuật', desc: 'Dạo bước qua các gian trưng bày nghệ thuật, ngắm tranh và chia sẻ góc nhìn riêng của mỗi người.', venues: ['Bảo tàng Mỹ thuật Việt Nam — Hà Nội', 'Bảo tàng Mỹ thuật TP.HCM — TP.HCM', 'Bảo tàng Lâm Đồng — Đà Lạt', 'Bảo tàng Điêu khắc Chăm — Đà Nẵng'] },
+      { id: 'lq06', mode: 'love', group: 'new', icon: '📚', type: 'study', title: 'Study date cùng nhau', desc: 'Mỗi người một cuốn sách hay chiếc laptop, lặng lẽ đồng hành và thi thoảng trao nhau nụ cười.', venues: ['Tranquil Books & Coffee — Hà Nội', 'The Running Bean — TP.HCM', 'An Cafe — Đà Lạt', '43 Factory Coffee Roaster — Đà Nẵng'] },
+      { id: 'lq07', mode: 'love', group: 'new', icon: '🦒', type: 'zoo', title: 'Dạo sở thú & công viên xanh', desc: 'Đi bộ dưới tán cây mát rượi, ghé thăm các bạn động vật dễ thương và tận hưởng không khí trong lành.', venues: ['Công viên Thủ Lệ — Hà Nội', 'Thảo Cầm Viên Sài Gòn — TP.HCM', 'Vườn thú ZooDoo — Đà Lạt', 'Công viên 29/3 — Đà Nẵng'] },
+      { id: 'lq08', mode: 'love', group: 'new', icon: '📸', type: 'photo', title: 'Chụp ảnh Photobooth Hàn Quốc', desc: 'Đeo phụ kiện ngộ nghĩnh, tạo dáng thật tự nhiên và giữ ngay dải ảnh kỷ niệm đầu tiên.', venues: ['Photo Object — Hà Nội', 'Haru Film Photobooth — TP.HCM', 'Life Four Cuts — Đà Lạt', 'Photo Time — Đà Nẵng'] },
+      { id: 'lq09', mode: 'love', group: 'new', icon: '🍜', type: 'food', title: 'Food tour phố cổ & khu ẩm thực', desc: 'Cùng nhau khám phá từ món mặn đến món ngọt đặc trưng qua từng con ngõ nhỏ nhộn nhịp.', venues: ['Khu Phố Cổ Tạ Hiện - Hàng Buồm — Hà Nội', 'Chợ Hồ Thị Kỷ — TP.HCM', 'Chợ Đêm Đà Lạt — Đà Lạt', 'Chợ Cồn — Đà Nẵng'] },
+      { id: 'lq10', mode: 'love', group: 'new', icon: '🌅', type: 'sunset', title: 'Ngắm hoàng hôn ven hồ / ven sông', desc: 'Đứng cạnh nhau đón ánh nắng chiều nhuộm cam mặt nước, khoảnh khắc cực kỳ dịu dàng.', venues: ['Hồ Tây Phủ Tây Hồ — Hà Nội', 'Bến Bạch Đằng & Cầu Thủ Thiêm — TP.HCM', 'Hồ Xuân Hương — Đà Lạt', 'Cầu Tình Yêu Sông Hàn — Đà Nẵng'] },
+      { id: 'lq11', mode: 'love', group: 'new', icon: '🍋', type: 'street', title: 'Trà chanh & dạo phố đi bộ', desc: 'Cầm ly trà chanh mát lạnh, hòa vào dòng người tấp nập và nghe nhạc đường phố cuối tuần.', venues: ['Phố đi bộ Hồ Gươm — Hà Nội', 'Phố đi bộ Nguyễn Huệ — TP.HCM', 'Quảng trường Lâm Viên — Đà Lạt', 'Phố đi bộ Bạch Đằng — Đà Nẵng'] },
+      { id: 'lq12', mode: 'love', group: 'new', icon: '🎨', type: 'art', title: 'Tô tượng & vẽ tranh canvas', desc: 'Tự tay pha màu, vẽ tặng nhau một bức tranh nhỏ xinh và trò chuyện thật thư giãn.', venues: ['Tô Tượng Nhà Thờ — Hà Nội', 'Tipsy Art Studio — TP.HCM', 'Xưởng Vẽ Phố Núi — Đà Lạt', 'Art Space Studio — Đà Nẵng'] },
+      { id: 'lq13', mode: 'love', group: 'new', icon: '🛍️', type: 'mall', title: 'Dạo trung tâm thương mại', desc: 'Đi dạo điều hòa mát mẻ, ghé cửa hàng phụ kiện dễ thương và dừng chân ăn kem nhẹ nhàng.', venues: ['Lotte Mall West Lake — Hà Nội', 'Takashimaya Saigon Centre — TP.HCM', 'GO! Đà Lạt — Đà Lạt', 'Vincom Plaza Ngô Quyền — Đà Nẵng'] },
+      { id: 'lq14', mode: 'love', group: 'new', icon: '🎲', type: 'game', title: 'Chơi Boardgame nhẹ nhàng', desc: 'Những ván Uno, Mèo Nổ hay Rút Gỗ vui nhộn giúp bầu không khí rộn rã tiếng cười.', venues: ['The Root Board Game Cafe — Hà Nội', 'NoxJoy Station — TP.HCM', 'Dalat Boardgame House — Đà Lạt', 'Bàn Cờ Cafe — Đà Nẵng'] },
+      { id: 'lq15', mode: 'love', group: 'new', icon: '🥐', type: 'breakfast', title: 'Ăn sáng sớm & ngắm phố', desc: 'Hẹn nhau từ sáng sớm thưởng thức phở nóng hay bánh mì giòn tan khi phố xá còn yên bình.', venues: ['Phở Thìn Lò Đúc — Hà Nội', 'Bánh Mì Huynh Hoa — TP.HCM', 'Bánh Căn Nhà Chung — Đà Lạt', 'Mì Quảng Bà Mua — Đà Nẵng'] },
+      { id: 'lq16', mode: 'love', group: 'new', icon: '🍦', type: 'walk', title: 'Ăn kem & tản bộ công viên', desc: 'Vừa nhâm nhi cây kem mát lạnh vừa đi dạo chậm rãi dưới hàng cây xanh rì rào.', venues: ['Kem Tràng Tiền — Hà Nội', 'Kem Bạch Đằng — TP.HCM', 'Kem Bơ Thanh Thảo — Đà Lạt', 'Công viên Biển Đông — Đà Nẵng'] },
+      { id: 'lq17', mode: 'love', group: 'new', icon: '💐', type: 'flower', title: 'Dạo chợ hoa đêm / sáng sớm', desc: 'Ngắm những bó hoa tươi ngát hương và chọn tặng nhau một nhành hoa nhỏ thật tinh tế.', venues: ['Chợ hoa Quảng Bá — Hà Nội', 'Chợ hoa Hồ Thị Kỷ — TP.HCM', 'Làng hoa Vạn Thành — Đà Lạt', 'Chợ hoa Hàn — Đà Nẵng'] },
+      { id: 'lq18', mode: 'love', group: 'new', icon: '🚌', type: 'sightseeing', title: 'Ngắm thành phố trên xe buýt 2 tầng', desc: 'Ngồi tầng trên thoáng gió, ngắm nhìn những công trình biểu tượng của thành phố từ góc nhìn mới.', venues: ['Xe buýt 2 tầng Nhà Hát Lớn — Hà Nội', 'Saigon Hop-On Hop-Off — TP.HCM', 'Xe buýt ngắm cảnh Hồ Xuân Hương — Đà Lạt', 'Danang City Tour Bus — Đà Nẵng'] },
+      { id: 'lq19', mode: 'love', group: 'new', icon: '🦢', type: 'lake', title: 'Đạp vịt thong dong trên mặt hồ', desc: 'Cùng nhau đạp vịt giữa mặt hồ lộng gió và tận hưởng không gian riêng tư nhẹ nhàng.', venues: ['Hồ Trúc Bạch — Hà Nội', 'Hồ Bán Nguyệt Phú Mỹ Hưng — TP.HCM', 'Hồ Xuân Hương — Đà Lạt', 'Công viên Châu Á — Đà Nẵng'] },
+      { id: 'lq20', mode: 'love', group: 'new', icon: '🎪', type: 'market', title: 'Ghé Creative Hub & chợ phiên cuối tuần', desc: 'Khám phá các gian hàng thủ công, đồ local brand độc đáo và góc chụp ảnh cực nghệ.', venues: ['Complex 01 Tây Sơn — Hà Nội', 'The New Playground — TP.HCM', 'Tổ Hợp Still Cafe — Đà Lạt', 'Chợ Phiên Sông Hàn — Đà Nẵng'] },
+      { id: 'lq21', mode: 'love', group: 'new', icon: '🍣', type: 'food', title: 'Thưởng thức ẩm thực Nhật / Hàn', desc: 'Cùng chia sẻ khay sushi tươi ngon hoặc nồi tokbokki ấm nóng trong không gian xinh xắn.', venues: ['Khu phố Nhật Linh Lang — Hà Nội', 'Khu phố Nhật Lê Thánh Tôn — TP.HCM', 'Tiệm Ăn Hàn Quốc Phố Núi — Đà Lạt', 'Sushi World — Đà Nẵng'] },
+      { id: 'lq22', mode: 'love', group: 'new', icon: '🧸', type: 'arcade', title: 'Gắp gấu bông & chơi khu Arcade', desc: 'Thử vận may gắp tặng đối phương một chú gấu bông nhỏ và thi đấu máy nhảy vui nhộn.', venues: ['Timezone Vincom Metropolis — Hà Nội', 'Timezone Estella Place — TP.HCM', 'Khu vui chơi Big C — Đà Lạt', 'Helio Center — Đà Nẵng'] },
+      { id: 'lq23', mode: 'love', group: 'new', icon: '🌃', type: 'rooftop', title: 'Cafe Rooftop ngắm thành phố lên đèn', desc: 'Ngồi trên tầng cao đón gió mát, ngắm ánh đèn phố lung linh và trò chuyện sâu hơn.', venues: ['Trill Rooftop Cafe — Hà Nội', 'Chạng Vạng Rooftop — TP.HCM', 'Gió Cầu Đất Coffee — Đà Lạt', 'Sky36 Lounge — Đà Nẵng'] },
+      { id: 'lq24', mode: 'love', group: 'new', icon: '🏮', type: 'nightmarket', title: 'Dạo chợ đêm & ăn vặt', desc: 'Lang thang qua các quầy hàng rực rỡ ánh đèn, nếm thử bánh tráng nướng và đồ ăn đường phố.', venues: ['Chợ đêm Phố Cổ — Hà Nội', 'Chợ đêm Bến Thành — TP.HCM', 'Chợ đêm Âm Phủ — Đà Lạt', 'Chợ đêm Sơn Trà — Đà Nẵng'] },
+      { id: 'lq25', mode: 'love', group: 'new', icon: '📖', type: 'book', title: 'Dạo đường sách & chọn sách tặng nhau', desc: 'Mỗi người chọn một cuốn sách tâm đắc và kể cho nhau nghe lý do yêu thích cuốn sách ấy.', venues: ['Phố Sách 19/12 — Hà Nội', 'Đường Sách Nguyễn Văn Bình — TP.HCM', 'Tiệm Sách Cũ Đà Lạt — Đà Lạt', 'Nhà Sách Phương Nam — Đà Nẵng'] },
+      { id: 'lq26', mode: 'love', group: 'new', icon: '🫖', type: 'tea', title: 'Tiệc trà chiều & bánh ngọt', desc: 'Khay bánh ngọt nhỏ xinh cùng ấm trà hoa thơm dịu mang lại buổi hẹn chuẩn lãng mạn.', venues: ['Villa Des Fleurs — Hà Nội', 'Partea English Tearoom — TP.HCM', 'Tiệm Trà Hoa Hồng — Đà Lạt', 'Le Bordeaux Bakery — Đà Nẵng'] },
+      { id: 'lq27', mode: 'love', group: 'new', icon: '🚲', type: 'bike', title: 'Đạp xe công cộng TNGo dạo phố', desc: 'Quét mã mở khóa hai chiếc xe đạp và thong thả đạp qua những con đường rợp bóng cây.', venues: ['Đường Thanh Niên Hồ Tây — Hà Nội', 'Khu đô thị Sala Thủ Thiêm — TP.HCM', 'Vòng quanh Hồ Tuyền Lâm — Đà Lạt', 'Đường ven biển Võ Nguyên Giáp — Đà Nẵng'] },
+      { id: 'lq28', mode: 'love', group: 'new', icon: '🍕', type: 'food', title: 'Ăn Pizza nướng củi ấm cúng', desc: 'Xem đầu bếp nướng bánh trực tiếp bên lò gạch và cùng chia sẻ chiếc pizza nóng hổi.', venues: ['Pizza 4P’s Tràng Tiền — Hà Nội', 'Pizza 4P’s Thủ Khoa Huân — TP.HCM', 'Pizza Củi Đà Lạt — Đà Lạt', 'Pizza 4P’s Hoàng Văn Thụ — Đà Nẵng'] },
+      { id: 'lq29', mode: 'love', group: 'new', icon: '🍰', type: 'cafe', title: 'Ghé tiệm bánh ngọt Pháp / Nhật', desc: 'Cùng thử những chiếc bánh mousse tinh tế tan chảy nơi đầu lưỡi trong không gian nhẹ nhàng.', venues: ['La Rosette Macaron — Hà Nội', 'Miyama Cafe — TP.HCM', 'Tiệm Bánh Cối Xay Gió — Đà Lạt', 'BonPas Bakery & Coffee — Đà Nẵng'] },
+      { id: 'lq30', mode: 'love', group: 'new', icon: '✨', type: 'exhibition', title: 'Triển lãm ánh sáng đa giác quan', desc: 'Đắm chìm trong không gian trình chiếu ánh sáng nghệ thuật lung linh và chụp ảnh lưu niệm.', venues: ['Trung tâm Nghệ thuật Đương đại VCCA — Hà Nội', 'Van Gogh Art Lighting Experience — TP.HCM', 'Lumiere Light Garden — Đà Lạt', 'Bảo tàng Nghệ thuật 3D — Đà Nẵng'] },
+      { id: 'lq31', mode: 'love', group: 'new', icon: '🎭', type: 'show', title: 'Xem kịch nói hoặc múa rối nước', desc: 'Trải nghiệm một buổi biểu diễn sân khấu truyền thống hoặc kịch đương đại đầy cảm xúc.', venues: ['Nhà hát Múa rối Thăng Long — Hà Nội', 'Sân khấu Kịch IDECAF — TP.HCM', 'Nhà hát Hòa Bình Đà Lạt — Đà Lạt', 'Nhà hát Tuồng Nguyễn Hiển Dĩnh — Đà Nẵng'] },
+      { id: 'lq32', mode: 'love', group: 'new', icon: '🐚', type: 'food', title: 'Ốc vỉa hè & hải sản chiều tối', desc: 'Vừa xuýt xoa bên đĩa ốc nóng hổi vừa trò chuyện thoải mái không chút khoảng cách.', venues: ['Ốc Nóng Hà Trang Đinh Liệt — Hà Nội', 'Ốc Đào Nguyễn Trãi — TP.HCM', 'Ốc Nhồi Thịt 33 — Đà Lạt', 'Hải Sản Bé Mặn — Đà Nẵng'] },
+      { id: 'lq33', mode: 'love', group: 'new', icon: '🎸', type: 'music', title: 'Nghe nhạc Acoustic nhẹ nhàng', desc: 'Thả lỏng tâm hồn theo những bản tình ca mộc mạc dưới ánh đèn vàng dịu êm.', venues: ['Trixie Cafe & Lounge — Hà Nội', 'Yoko Cafe Acoustic — TP.HCM', 'Mây Lang Thang — Đà Lạt', 'On The Radio Bar — Đà Nẵng'] },
+      { id: 'lq34', mode: 'love', group: 'new', icon: '🛶', type: 'outdoor', title: 'Chèo SUP đón hoàng hôn', desc: 'Cùng nhau chèo ván đứng trên mặt nước êm ả và ngắm mặt trời lặn rực rỡ.', venues: ['Câu lạc bộ SUP Hồ Tây — Hà Nội', 'Bến chèo SUP Thảo Điền — TP.HCM', 'Hồ Tuyền Lâm — Đà Lạt', 'Bãi biển Mân Thái — Đà Nẵng'] },
+      { id: 'lq35', mode: 'love', group: 'new', icon: '🔭', type: 'view', title: 'Ngắm toàn cảnh từ đài quan sát', desc: 'Đứng trên tầng mây thu trọn đường chân trời vào tầm mắt và chỉ cho nhau những nơi quen thuộc.', venues: ['Lotte Observation Deck — Hà Nội', 'Saigon Skydeck Bitexco — TP.HCM', 'Đồi Thiên Phúc Đức — Đà Lạt', 'Đỉnh Bàn Cờ Sơn Trà — Đà Nẵng'] },
+      { id: 'lq36', mode: 'love', group: 'new', icon: '📜', type: 'cafe', title: 'Cafe sách cổ mang nét hoài niệm', desc: 'Góc quán nhỏ phủ đầy kệ sách gỗ và mùi giấy cũ tạo cảm giác thân quen ngay lần đầu gặp.', venues: ['Cà Phê Sách Đông Tây — Hà Nội', 'Nhã Nam Books N’ Coffee — TP.HCM', 'Tiệm Cà Phê Hoa Violet Ngày Thứ Tư — Đà Lạt', 'Đông Tây Book & Coffee — Đà Nẵng'] },
+      { id: 'lq37', mode: 'love', group: 'new', icon: '🌿', type: 'park', title: 'Tản bộ vườn bách thảo xanh mát', desc: 'Dạo bước giữa những hàng cổ thụ rợp bóng và tận hưởng bầu không khí yên tĩnh tách biệt phố ồn.', venues: ['Vườn Bách Thảo Hà Nội — Hà Nội', 'Công viên Tao Đàn — TP.HCM', 'Vườn Hoa Thành Phố — Đà Lạt', 'Công viên Thanh Niên — Đà Nẵng'] },
+      { id: 'lq38', mode: 'love', group: 'new', icon: '🍵', type: 'tea', title: 'Trà đạo Nhật Bản tĩnh lặng', desc: 'Nhấp ngụm trà sen hoặc matcha thanh khiết và lắng nghe câu chuyện của nhau thật chậm rãi.', venues: ['Thưởng Trà Quán — Hà Nội', 'Hiên Trà Trường Xuân — TP.HCM', 'Tiệm Trà Dưới Tán Thông — Đà Lạt', 'Tịnh Tâm Trà Quán — Hội An'] },
+      { id: 'lq39', mode: 'love', group: 'new', icon: '🍹', type: 'workshop', title: 'Workshop pha chế Mocktail trái cây', desc: 'Tự tay lắc bình shaker pha chế ly mocktail thanh mát không cồn và nếm thử tác phẩm của nhau.', venues: ['Mocktail Lab Cầu Giấy — Hà Nội', 'The Mixology Studio — TP.HCM', 'Tiệm Nước Trái Cây Đà Lạt — Đà Lạt', 'Barista & Mocktail Corner — Đà Nẵng'] },
+      { id: 'lq40', mode: 'love', group: 'new', icon: '🏘️', type: 'sightseeing', title: 'Tham quan làng cổ & phố cổ bình yên', desc: 'Dạo bước qua những bức tường vàng rêu phong, mái ngói cổ kính và chụp những bức hình dịu dàng.', venues: ['Làng cổ Đường Lâm — Hà Nội', 'Chùa Bà Thiên Hậu Chợ Lớn — TP.HCM', 'Ga Đà Lạt Cổ — Đà Lạt', 'Phố Cổ Hội An — Hội An'] },
+      { id: 'lq41', mode: 'love', group: 'new', icon: '🧇', type: 'cafe', title: 'Thưởng thức bánh Waffle & kem tươi', desc: 'Chiếc bánh tổ ong thơm bơ giòn rụm ăn kèm trái cây tươi cho buổi hẹn ngọt ngào.', venues: ['Saint Honoré — Hà Nội', 'Maison Marou — TP.HCM', 'Tiệm Bánh Hoa Hồng — Đà Lạt', 'Boulevard Gelato & Coffee — Đà Nẵng'] },
+      { id: 'lq42', mode: 'love', group: 'new', icon: '🌉', type: 'walk', title: 'Đi bộ ngắm cảnh trên cầu buổi tối', desc: 'Làn gió mát rượi thổi qua sông cùng ánh đèn phản chiếu lung linh tạo nên khung cảnh rất thơ.', venues: ['Cầu Long Biên — Hà Nội', 'Cầu Ánh Sao — TP.HCM', 'Cầu Ông Đạo — Đà Lạt', 'Cầu Rồng — Đà Nẵng'] },
+      { id: 'lq43', mode: 'love', group: 'new', icon: '🪴', type: 'market', title: 'Ghé tiệm cây xanh & chọn chậu sen đá', desc: 'Cùng chọn một chậu cây mini để bàn làm việc như món quà nhỏ nhắc nhớ về buổi hẹn hôm nay.', venues: ['Tiệm Cây Nhà Mình — Hà Nội', 'Là Cây Concept — TP.HCM', 'Vườn Sen Đá Đà Lạt — Đà Lạt', 'Greenie Corner — Đà Nẵng'] },
+      { id: 'lq44', mode: 'love', group: 'new', icon: '🍧', type: 'food', title: 'Ăn chè & món tráng miệng truyền thống', desc: 'Ngồi quán chè nhỏ xinh thưởng thức chè bưởi, tàu hũ trân châu đường đen mát lành.', venues: ['Chè Bốn Mùa Hàng Cân — Hà Nội', 'Chè Hiển Khánh — TP.HCM', 'Chè Hé Đà Lạt — Đà Lạt', 'Chè Xuân Trang — Đà Nẵng'] },
+      { id: 'lq45', mode: 'love', group: 'new', icon: '🎧', type: 'music', title: 'Ghé tiệm đĩa than & nghe nhạc cổ điển', desc: 'Đeo tai nghe cùng lắng nghe một bản nhạc vinyl ấm áp và chia sẻ gu âm nhạc của hai đứa.', venues: ['Hanoi Rock City Vinyl Corner — Hà Nội', 'Vọc Records — TP.HCM', 'Tiệm Nhạc Đĩa Than Phố Núi — Đà Lạt', 'Vinyl & Coffee — Đà Nẵng'] },
+      { id: 'lq46', mode: 'love', group: 'new', icon: '🥟', type: 'food', title: 'Ăn Dimsum sáng hoặc tối nhẹ nhàng', desc: 'Những xửng há cảo, xíu mại nóng hổi vừa ăn vừa trò chuyện rất lịch sự và tinh tế.', venues: ['Tim Ho Wan Lotte — Hà Nội', 'Baoz Dimsum — TP.HCM', 'Tiệm Điểm Tâm Phố Núi — Đà Lạt', 'Crystal Jade Kitchen — Đà Nẵng'] },
+      { id: 'lq47', mode: 'love', group: 'new', icon: '🌅', type: 'morning', title: 'Đón bình minh & uống cà phê sáng sớm', desc: 'Cùng dậy sớm ngắm những tia nắng đầu tiên trong ngày và tận hưởng sự tĩnh lặng hiếm có.', venues: ['Cầu Nhật Tân & Bãi Đá — Hà Nội', 'Công viên Bờ Sông Sài Gòn — TP.HCM', 'Đồi Đa Phú — Đà Lạt', 'Bãi biển Mỹ Khê — Đà Nẵng'] },
+      { id: 'lq48', mode: 'love', group: 'new', icon: '🏛️', type: 'museum', title: 'Ghé di tích văn hóa & kiến trúc xưa', desc: 'Dạo quanh không gian di sản trầm mặc, lắng nghe câu chuyện lịch sử và chụp ảnh áo dài/vintage.', venues: ['Văn Miếu Quốc Tử Giám — Hà Nội', 'Dinh Độc Lập — TP.HCM', 'Dinh Bảo Đại — Đà Lạt', 'Bảo tàng Đà Nẵng — Đà Nẵng'] },
+      { id: 'lq49', mode: 'love', group: 'new', icon: '🎲', type: 'home', title: 'Chơi game giải đố nhẹ nhàng tại nhà', desc: 'Cùng gọi video hoặc ngồi cạnh nhau giải các màn đố vui trí tuệ để hiểu cách suy nghĩ của nhau.', venues: ['Tại nhà (It Takes Two / Keep Talking)', 'Tại nhà (Boardgame Online / Cờ vua)', 'Tại nhà (Đố vui & Kể chuyện)'] },
+      { id: 'lq50', mode: 'love', group: 'new', icon: '🎬', type: 'home', title: 'Xem chung một bộ phim tại nhà', desc: 'Bật cùng một bộ phim yêu thích, chuẩn bị bắp rang bơ và nhắn tin bình luận từng cảnh quay.', venues: ['Tại nhà (Netflix / Watch Party)', 'Tại nhà (Phim Ghibli ấm áp)', 'Tại nhà (Phim hài lãng mạn)'] },
+      { id: 'lq51', mode: 'love', group: 'new', icon: '🍵', type: 'cafe', title: 'Thử Matcha Latte chuẩn vị Nhật', desc: 'Ghé quán chuyên trà xanh Nhật Bản, xem barista đánh chasen và thưởng thức hương vị thanh mát.', venues: ['Nana’s Green Tea — Hà Nội', 'Japanit Matcha & Coffee — TP.HCM', 'Tiệm Trà Xanh Đà Lạt — Đà Lạt', 'Matcha House — Đà Nẵng'] },
+      { id: 'lq52', mode: 'love', group: 'new', icon: '🎡', type: 'park', title: 'Công viên giải trí & vòng quay ngắm cảnh', desc: 'Cabin riêng tư từ từ đưa cả hai lên cao, thu trọn ánh đèn rực rỡ của thành phố về đêm.', venues: ['Vòng quay Sun Wheel Hạ Long — Quảng Ninh', 'Khu vui chơi Thảo Cầm Viên — TP.HCM', 'Vòng quay Đà Lạt — Đà Lạt', 'Sun Wheel Asia Park — Đà Nẵng'] },
+      { id: 'lq53', mode: 'love', group: 'new', icon: '🥗', type: 'food', title: 'Thưởng thức bữa tối chay thanh tịnh', desc: 'Không gian an yên với hương trầm nhẹ và những món ăn trình bày tinh tế đầy bất ngờ.', venues: ['Ưu Đàm Chay — Hà Nội', 'Hum Vegetarian — TP.HCM', 'Nhà Hàng Chay Hoa Sen — Đà Lạt', 'Chay An Lạc Tâm — Đà Nẵng'] },
+      { id: 'lq54', mode: 'love', group: 'new', icon: '🎨', type: 'workshop', title: 'Workshop vẽ tranh màu nước cơ bản', desc: 'Không cần biết vẽ trước, chỉ cần thả lỏng cọ vẽ và tận hưởng buổi chiều đầy màu sắc bên nhau.', venues: ['Couch Potato Art Studio — Hà Nội', 'Toa Tàu Creative — TP.HCM', 'Xưởng Màu Nước Đà Lạt — Đà Lạt', 'Danang Art Corner — Đà Nẵng'] },
+      { id: 'lq55', mode: 'love', group: 'new', icon: '🏮', type: 'street', title: 'Thả đèn hoa đăng & dạo phố đèn lồng', desc: 'Cùng thả chiếc đèn hoa đăng nhỏ trôi trên mặt nước và gửi gắm điều ước tốt đẹp cho cả hai.', venues: ['Phố Đèn Lồng Hàng Mã — Hà Nội', 'Phố Đèn Lồng Lương Nhữ Học — TP.HCM', 'Hồ Xuân Hương — Đà Lạt', 'Sông Hoài — Hội An'] },
+      { id: 'lq56', mode: 'love', group: 'new', icon: '🍲', type: 'food', title: 'Lẩu nấm / Lẩu riêu cua ấm cúng', desc: 'Nồi nước dùng thanh ngọt nghi ngút khói giúp buổi trò chuyện thêm gần gũi và ấm áp.', venues: ['Lẩu Nấm Gia Khánh — Hà Nội', 'Lẩu Cua Khôi — TP.HCM', 'Lẩu Bò Ba Toa — Đà Lạt', 'Lẩu Nướng Đà Nẵng — Đà Nẵng'] },
+
+      // ==================== 💕 TÌNH YÊU — ❤️ THÂN THIẾT (57 ý tưởng) ====================
+      { id: 'tt01', mode: 'love', group: 'close', icon: '🍳', type: 'home', title: 'Cooking date nấu bữa tối tại nhà', desc: 'Cùng đi siêu thị chọn nguyên liệu, đeo tạp dề vào bếp trổ tài và thưởng thức bữa tối dưới ánh nến.', venues: ['Tại nhà (Bếp ấm của hai đứa)', 'Tại nhà (Tự làm Pasta & Steak)', 'Tại nhà (Nấu lẩu Thái chua cay)'] },
+      { id: 'tt02', mode: 'love', group: 'close', icon: '🥽', type: 'vr', title: 'Trải nghiệm thực tế ảo VR đồng đội', desc: 'Đeo kính VR bước vào thế giới phiêu lưu kỳ thú, cùng phối hợp vượt qua từng thử thách gay cấn.', venues: ['VR Game Center Royal City — Hà Nội', 'VR Plus Vincom Đồng Khởi — TP.HCM', 'Khu giải trí thực tế ảo — Đà Lạt', 'Helio VR Zone — Đà Nẵng'] },
+      { id: 'tt03', mode: 'love', group: 'close', icon: '🏎️', type: 'kart', title: 'Đua xe Go-Kart & Laser Tag', desc: 'Đội mũ bảo hiểm, cầm vô lăng so tài tốc độ trên đường đua và cười hết cỡ sau mỗi khúc cua.', venues: ['Hanoi Super Karting — Hà Nội', 'FRV Go Kart Đại Nam — TP.HCM', 'Đường đua Kart Đà Lạt — Đà Lạt', 'Danang Karting Track — Đà Nẵng'] },
+      { id: 'tt04', mode: 'love', group: 'close', icon: '🏺', type: 'workshop', title: 'Workshop làm gốm bàn xoay', desc: 'Cùng nhau nhào đất sét, xoay bàn gốm và khắc tên hai đứa lên chiếc cốc kỷ niệm độc nhất.', venues: ['Làng Gốm Bát Tràng & Chi Pottery — Hà Nội', 'Spin & Gogh Pottery Studio — TP.HCM', 'Xưởng Gốm Đồi Thông — Đà Lạt', 'Làng Gốm Thanh Hà — Hội An'] },
+      { id: 'tt05', mode: 'love', group: 'close', icon: '🕯️', type: 'workshop', title: 'Workshop đổ nến thơm đôi', desc: 'Tự tay pha chế tinh dầu, trang trí hoa khô và tạo ra hũ nến mang mùi hương của riêng hai bạn.', venues: ['Note - The Scent Lab — Hà Nội', 'Henna & Scent Studio — TP.HCM', 'Tiệm Nến Thơm Phố Núi — Đà Lạt', 'Aroma Candle Workshop — Đà Nẵng'] },
+      { id: 'tt06', mode: 'love', group: 'close', icon: '🧶', type: 'home', title: 'Nặn đất sét & móc len tại nhà', desc: 'Bật nhạc dịu êm, ngồi cạnh nhau nặn móc khóa đất sét hoặc đan khăn tặng đối phương.', venues: ['Tại nhà (Đất sét tự khô vẽ màu)', 'Tại nhà (Móc len túi xách / thú bông)', 'Tại nhà (Làm kẹp tóc kẽm nhung)'] },
+      { id: 'tt07', mode: 'love', group: 'close', icon: '🧺', type: 'picnic', title: 'Picnic bãi cỏ hoàng hôn', desc: 'Trải tấm thảm caro, bày giỏ trái cây bánh ngọt và nằm ngắm mây trời trôi lững lờ.', venues: ['Công viên Yên Sở & Bãi Đá Sông Hồng — Hà Nội', 'Công viên Vinhomes Central Park — TP.HCM', 'Đồi Thiên Phúc Đức — Đà Lạt', 'Bãi Cỏ Sơn Trà — Đà Nẵng'] },
+      { id: 'tt08', mode: 'love', group: 'close', icon: '⛸️', type: 'skate', title: 'Trượt băng nghệ thuật & patin', desc: 'Khoác áo ấm bước lên sân băng mát lạnh, nắm chặt tay nhau để không ai bị ngã.', venues: ['Vincom Ice Rink Royal City — Hà Nội', 'Vincom Ice Rink Landmark 81 — TP.HCM', 'Sân trượt Patin Đà Lạt — Đà Lạt', 'Sân trượt băng Vincom — Đà Nẵng'] },
+      { id: 'tt09', mode: 'love', group: 'close', icon: '🎳', type: 'bowling', title: 'Bowling cá cược kèo trà sữa', desc: 'Ai ném được cú Strike đẹp nhất sẽ được người kia khao một chầu ăn vặt hoành tráng.', venues: ['TimeZone Aeon Mall Long Biên — Hà Nội', 'Superbowl Saigon Superbowl — TP.HCM', 'Dalat Center Bowling — Đà Lạt', 'Vincom Plaza Bowling — Đà Nẵng'] },
+      { id: 'tt10', mode: 'love', group: 'close', icon: '🧱', type: 'home', title: 'Ghép Lego đôi tại nhà / cafe', desc: 'Kiên nhẫn lắp từng mảnh ghép nhỏ để hoàn thành mô hình hoa hoặc lâu đài của hai đứa.', venues: ['Tại nhà (Ghép bó hoa Lego)', 'Tại nhà (Ghép mô hình kiến trúc)', 'Tiệm Cafe & Lego Studio — Hà Nội', 'Brick Cafe — TP.HCM'] },
+      { id: 'tt11', mode: 'love', group: 'close', icon: '🎤', type: 'karaoke', title: 'Karaoke Box 2 người song ca', desc: 'Phòng hát mini ấm cúng chỉ có hai người, thoải mái song ca từ ballad ngọt ngào đến nhạc sôi động.', venues: ['iCool Karaoke Box — Hà Nội', 'iCool Karaoke — TP.HCM', 'Karaoke Phố Núi — Đà Lạt', 'Karaoke King — Đà Nẵng'] },
+      { id: 'tt12', mode: 'love', group: 'close', icon: '🏸', type: 'sport', title: 'Chơi Pickleball / Cầu lông vận động', desc: 'Vừa rèn luyện sức khỏe vừa phối hợp đánh đôi ăn ý và tiếp nước cho nhau sau mỗi set đấu.', venues: ['Sân Cầu Lông & Pickleball Tây Hồ — Hà Nội', 'CLB Pickleball Thảo Điền — TP.HCM', 'Sân Cầu Lông Đà Lạt — Đà Lạt', 'Sân Thể Thao Tiên Sơn — Đà Nẵng'] },
+      { id: 'tt13', mode: 'love', group: 'close', icon: '🧁', type: 'baking', title: 'Làm bánh ngọt & bánh cốm thủ công', desc: 'Tự tay nướng cốt bánh bông lan, phết kem và viết lời nhắn đáng yêu lên mặt bánh.', venues: ['Baker’s Mart & Studio — Hà Nội', 'IDP Baking Studio — TP.HCM', 'Tại nhà (Tự làm Tiramisu)', 'Danang Baking Class — Đà Nẵng'] },
+      { id: 'tt14', mode: 'love', group: 'close', icon: '🍫', type: 'baking', title: 'Tự làm Socola Nama ngọt ngào', desc: 'Đun chảy socola nguyên chất, rắc bột cacao mịn và gói hộp quà ngọt ngào dành tặng nhau.', venues: ['Tại nhà (Bếp làm Nama Chocolate)', 'Maison Marou Workshop — TP.HCM', 'Belcholat Chocolate — Hà Nội', 'Legendary Chocolatier — Đà Nẵng'] },
+      { id: 'tt15', mode: 'love', group: 'close', icon: '🎮', type: 'home', title: 'Chơi game Co-op tại nhà', desc: 'Cùng cầm tay cầm giải đố và phối hợp ăn ý trong những tựa game dành riêng cho cặp đôi.', venues: ['Tại nhà (It Takes Two)', 'Tại nhà (Overcooked 2)', 'Tại nhà (Unravel Two)'] },
+      { id: 'tt16', mode: 'love', group: 'close', icon: '🎁', type: 'blindbox', title: 'Khui Blindbox & Gachapon thử nhân phẩm', desc: 'Hồi hộp bóc từng hộp mù xem hai đứa có mở trúng nhân vật Secret siêu hiếm hay không.', venues: ['Pop Mart Vincom Bà Triệu — Hà Nội', 'Pop Mart Crescent Mall — TP.HCM', 'Tiệm Đồ Chơi Nghệ Thuật — Đà Lạt', 'Hobby Store — Đà Nẵng'] },
+      { id: 'tt17', mode: 'love', group: 'close', icon: '🏡', type: 'dream', title: 'Đóng vai Food Reviewer & coi nhà mẫu', desc: 'Dạo quanh các căn hộ mẫu xinh xắn và cùng bàn xem sau này phòng khách sẽ đặt sofa màu gì.', venues: ['Khu đô thị Vinhomes Ocean Park — Hà Nội', 'Khu đô thị Sala & Phú Mỹ Hưng — TP.HCM', 'Khu biệt thự đồi Đà Lạt — Đà Lạt', 'Khu đô thị Hòa Xuân — Đà Nẵng'] },
+      { id: 'tt18', mode: 'love', group: 'close', icon: '📿', type: 'workshop', title: 'Làm vòng tay đôi Forever Bracelet', desc: 'Tự tay xâu từng hạt đá tự nhiên hoặc hàn vòng bạc vĩnh cửu khắc ký tự bí mật của hai đứa.', venues: ['D’Rosie Silver Workshop — Hà Nội', 'Haru Craft Studio — TP.HCM', 'Tiệm Bạc Thủ Công Đà Lạt — Đà Lạt', 'Silver Craft — Hội An'] },
+      { id: 'tt19', mode: 'love', group: 'close', icon: '🏹', type: 'sport', title: 'Bắn cung thể thao ngầu hết nấc', desc: 'Hướng dẫn nhau cách giương cung, ngắm hồng tâm và thử xem ai là xạ thủ chuẩn xác hơn.', venues: ['CLB Bắn Cung Hà Nội — Hà Nội', 'CLB Bắn Cung Nhà Văn Hóa Thanh Niên — TP.HCM', 'Khu bắn cung Thung Lũng Tình Yêu — Đà Lạt', 'CLB Bắn Cung Đà Nẵng — Đà Nẵng'] },
+      { id: 'tt20', mode: 'love', group: 'close', icon: '⛳', type: 'sport', title: 'Mini Golf trong nhà vui nhộn', desc: 'Vượt qua các đường golf uốn lượn đầy chướng ngại vật sáng tạo trong không gian máy lạnh mát rượi.', venues: ['Golfzon Park Hà Nội — Hà Nội', 'Holey Moley Golf Club — TP.HCM', 'Sân Golf Mini Đà Lạt — Đà Lạt', 'Indoor Golf Đà Nẵng — Đà Nẵng'] },
+      { id: 'tt21', mode: 'love', group: 'close', icon: '🔐', type: 'escape', title: 'Giải mật mã phòng kín Escape Room', desc: 'Cùng tìm manh mối, mở khóa bí mật và thoát khỏi căn phòng trước khi đồng hồ đếm ngược về 0.', venues: ['Miss Terry Escape Rooms — Hà Nội', 'Lost Escape Room — TP.HCM', 'Dalat Mystery Room — Đà Lạt', 'Escape In Time — Đà Nẵng'] },
+      { id: 'tt22', mode: 'love', group: 'close', icon: '🤸', type: 'sport', title: 'Bạt nhún Jump Arena vận động', desc: 'Bật nhảy tự do trên thảm nhún khổng lồ, leo tường xốp và cười sảng khoái như trẻ nhỏ.', venues: ['Jump Arena Tăng Bạt Hổ — Hà Nội', 'Jump Arena Thảo Điền — TP.HCM', 'Khu vận động liên hoàn — Đà Lạt', 'Jump Zone — Đà Nẵng'] },
+      { id: 'tt23', mode: 'love', group: 'close', icon: '🕹️', type: 'home', title: 'Chơi PS5 / Switch It Takes Two tại nhà', desc: 'Nằm dài trên sofa, bật điều hòa mát lạnh và thi đấu Mario Kart hoặc vượt ải suốt buổi chiều.', venues: ['Tại nhà (It Takes Two)', 'Tại nhà (Mario Kart 8 Deluxe)', 'Tại nhà (Animal Crossing)'] },
+      { id: 'tt24', mode: 'love', group: 'close', icon: '🎱', type: 'billiard', title: 'Bi-a cá cược & chỉ nhau từng đường cơ', desc: 'Khoảnh khắc hướng dẫn đối phương cách cầm cơ và ngắm bi cực kỳ gần gũi và lãng mạn.', venues: ['Peri Pool Arena — Hà Nội', 'Billiards Club Quận 1 — TP.HCM', 'CLB Bi-a Phố Núi — Đà Lạt', 'King Billiards — Đà Nẵng'] },
+      { id: 'tt25', mode: 'love', group: 'close', icon: '💃', type: 'home', title: 'Thi nhảy Just Dance tại nhà', desc: 'Bật màn hình lên và cùng nhảy theo những giai điệu sôi động cho đến khi mệt nhoài vì cười.', venues: ['Tại nhà (Just Dance Now trên TV/Laptop)', 'Tại nhà (Nhảy theo điệu nhạc sôi động)', 'Tại nhà (Tự biên đạo một đoạn ngắn)'] },
+      { id: 'tt26', mode: 'love', group: 'close', icon: '🌱', type: 'workshop', title: 'Làm tiểu cảnh Terrarium & sen đá', desc: 'Cùng xếp rêu xanh, đá cuội và tượng tí hon tạo nên khu vườn thu nhỏ sống động.', venues: ['Nhà Của Lá Workshop — Hà Nội', 'Tiny Garden Terrarium — TP.HCM', 'Xưởng Rêu Xanh Đà Lạt — Đà Lạt', 'Green Moss Studio — Đà Nẵng'] },
+      { id: 'tt27', mode: 'love', group: 'close', icon: '🧖‍♀️', type: 'home', title: 'Skincare & đắp mặt nạ tại nhà', desc: 'Chăm sóc da cho nhau, đắp mặt nạ mát lạnh và trò chuyện thủ thỉ trước giờ đi ngủ.', venues: ['Tại nhà (Đắp mặt nạ & ngâm chân thảo mộc)', 'Tại nhà (Massage vai gáy thư giãn)', 'Tại nhà (Thắp nến thơm & nghe nhạc)'] },
+      { id: 'tt28', mode: 'love', group: 'close', icon: '💇', type: 'home', title: 'Tạo kiểu tóc cho nhau tại nhà', desc: 'Tin tưởng giao mái tóc cho đối phương tạo kiểu mới lạ và chụp lại thành quả hài hước.', venues: ['Tại nhà (Uốn tóc / vuốt sáp tạo kiểu)', 'Tại nhà (Nhuộm tóc bọt tại nhà)', 'Tại nhà (Tỉa tóc mái nhẹ nhàng)'] },
+      { id: 'tt29', mode: 'love', group: 'close', icon: '👔', type: 'fashion', title: 'Phối đồ ton-sur-ton cho đối phương', desc: 'Vào cửa hàng thời trang và mỗi người chọn một bộ trang phục bất ngờ để người kia mặc thử.', venues: ['Uniqlo & Zara Vincom Bà Triệu — Hà Nội', 'Zara & H&M Đồng Khởi — TP.HCM', 'Tiệm Đồ Vintage Đà Lạt — Đà Lạt', 'Vincom Plaza Thời Trang — Đà Nẵng'] },
+      { id: 'tt30', mode: 'love', group: 'close', icon: '🐶', type: 'pet', title: 'Dạo tiệm thú cưng & mua đồ cho boss', desc: 'Ghé thăm các bé cún mèo siêu quậy và chọn phụ kiện xinh xắn cho thú cưng của hai đứa.', venues: ['Pet Mart Trường Chinh — Hà Nội', 'Arale Petshop — TP.HCM', 'Nông Trại Cún Puppy Farm — Đà Lạt', 'Pet Kingdom — Đà Nẵng'] },
+      { id: 'tt31', mode: 'love', group: 'close', icon: '🎥', type: 'video', title: 'Quay video kỷ niệm một ngày bên nhau', desc: 'Ghi lại những khoảnh khắc đời thường tự nhiên nhất và ghép thành thước phim kỷ niệm riêng.', venues: ['Khắp các góc phố quen — Hà Nội', 'Dạo quanh Sài Gòn một ngày — TP.HCM', 'Săn mây & dạo đồi thông — Đà Lạt', 'Cung đường biển Sơn Trà — Đà Nẵng'] },
+      { id: 'tt32', mode: 'love', group: 'close', icon: '🦸', type: 'cosplay', title: 'Cosplay couple nhân vật yêu thích', desc: 'Cùng diện trang phục theo chủ đề một bộ phim hoặc thập niên xưa và chụp bộ ảnh độc lạ.', venues: ['Tại nhà (Chụp ảnh concept thập niên 90)', 'Studio Chụp Ảnh Concept — Hà Nội', 'Studio Vintage Sài Gòn — TP.HCM', 'Tiệm Thuê Trang Phục — Đà Lạt'] },
+      { id: 'tt33', mode: 'love', group: 'close', icon: '📵', type: 'detox', title: 'No-Phone Date: Cất điện thoại 3 tiếng', desc: 'Tắt thông báo hoàn toàn để dành trọn vẹn ánh mắt và sự lắng nghe cho người ngồi đối diện.', venues: ['Tranquil Books & Coffee — Hà Nội', 'Cà Phê Sách Nhã Nam — TP.HCM', 'Tiệm Cà Phê Bình Yên — Đà Lạt', 'The Hideout Cafe — Đà Nẵng'] },
+      { id: 'tt34', mode: 'love', group: 'close', icon: '📔', type: 'home', title: 'Làm Scrapbook kỷ niệm tại nhà', desc: 'In ảnh, dán vé xem phim, ghi chú ngày tháng và trang trí cuốn sổ hành trình của hai bạn.', venues: ['Tại nhà (Dán ảnh & sticker kỷ niệm)', 'Tại nhà (Trang trí sổ tay hành trình)', 'Tại nhà (Tổng hợp vé xem phim & hóa đơn cũ)'] },
+      { id: 'tt35', mode: 'love', group: 'close', icon: '✉️', type: 'home', title: 'Viết thư tay niêm phong sáp', desc: 'Viết cho nhau những điều bình thường khó nói thành lời, đóng dấu sáp và hẹn 1 năm sau mới mở.', venues: ['Tại nhà (Viết thư tay gửi tương lai)', 'Tại nhà (Đóng dấu sáp niêm phong)', 'Tại nhà (Trao đổi thư tay dưới ánh nến)'] },
+      { id: 'tt36', mode: 'love', group: 'close', icon: '🌸', type: 'home', title: 'Làm khung tranh hoa khô tại nhà', desc: 'Sắp xếp những cánh hoa ép khô vào khung kính trong suốt để treo góc bàn học của nhau.', venues: ['Tại nhà (Khung tranh hoa ép khô)', 'Tại nhà (Làm bookmark hoa khô)', 'Tại nhà (Trang trí ốp lưng hoa khô)'] },
+      { id: 'tt37', mode: 'love', group: 'close', icon: '🎞️', type: 'photo', title: 'Chụp bộ ảnh film ngoại cảnh', desc: 'Cảm giác hồi hộp chờ tráng cuộn phim để xem những khoảnh khắc tự nhiên nhất của hai đứa.', venues: ['Hoàng Thành Thăng Long — Hà Nội', 'Bưu điện Thành phố & Nhà thờ Đức Bà — TP.HCM', 'Dốc Nhà Bò & Hồ Tuyền Lâm — Đà Lạt', 'Phố Cổ Hội An — Hội An'] },
+      { id: 'tt38', mode: 'love', group: 'close', icon: '🍓', type: 'farm', title: 'Hái dâu tây & tham quan nông trại', desc: 'Tự tay hái những trái dâu chín mọng trên giàn và thưởng thức sinh tố tươi ngay tại vườn.', venues: ['Vườn dâu Chimi Farm — Hà Nội', 'Nông trại xanh Củ Chi — TP.HCM', 'Vườn Dâu Hiệp Lực — Đà Lạt', 'Làng rau Trà Quế — Hội An'] },
+      { id: 'tt39', mode: 'love', group: 'close', icon: '👻', type: 'thrill', title: 'Đi nhà ma & nắm tay thật chặt', desc: 'Cơ hội tuyệt vời để nắm tay thật chặt và bảo vệ đối phương qua những hành lang tối bí ẩn.', venues: ['Nhà Ma Công Viên Mặt Trời Mới — Hà Nội', 'Nhà Ma Đầm Sen / Suối Tiên — TP.HCM', 'Ngôi Nhà Điên Crazy House — Đà Lạt', 'Nhà Ma Helio — Đà Nẵng'] },
+      { id: 'tt40', mode: 'love', group: 'close', icon: '⛺', type: 'camping', title: 'Cắm trại Glamping qua đêm ngắm sao', desc: 'Ngủ lều sang trọng giữa thiên nhiên, nướng BBQ bên lửa trại và ngắm bầu trời đầy sao.', venues: ['Đồng Mô / Sóc Sơn Glamping — Hà Nội', 'Tropical eGlamping Trị An — TP.HCM', 'CampArt by Mợ Jen — Đà Lạt', 'Yên Retreat Hòa Bắc — Đà Nẵng'] },
+      { id: 'tt41', mode: 'love', group: 'close', icon: '🛵', type: 'roadtrip', title: 'Roadtrip ngoại ô vi vu gió mát', desc: 'Chở nhau vi vu qua những cung đường đèo xanh mát, dừng chân uống nước mía ven đường.', venues: ['Cung đường Ba Vì — Hà Nội', 'Cung đường biển Cần Giờ — TP.HCM', 'Đèo Prenn & Đường đi Cầu Đất — Đà Lạt', 'Đèo Hải Vân — Đà Nẵng'] },
+      { id: 'tt42', mode: 'love', group: 'close', icon: '🍲', type: 'home', title: 'Nấu lẩu & xem phim máy chiếu tại nhà', desc: 'Nồi lẩu nghi ngút khói giữa phòng khách cùng màn chiếu lớn rạp phim mini tại gia.', venues: ['Tại nhà (Marathon Harry Potter / Marvel)', 'Tại nhà (Marathon phim tình cảm Hàn)', 'Tại nhà (Lẩu nấm & máy chiếu mini)'] },
+      { id: 'tt43', mode: 'love', group: 'close', icon: '🌅', type: 'camping', title: 'Săn mây bình minh trên đỉnh đồi', desc: 'Thức dậy từ 4h sáng, khoác áo ấm ôm nhau chờ biển mây bồng bềnh dưới ánh bình minh.', venues: ['Đỉnh Tà Xùa / Ba Vì — Hà Nội', 'Núi Chứa Chan — Đồng Nai', 'Đồi Chè Cầu Đất & Đồi Đa Phú — Đà Lạt', 'Đỉnh Bàn Cờ — Đà Nẵng'] },
+      { id: 'tt44', mode: 'love', group: 'close', icon: '💆‍♂️', type: 'spa', title: 'Gội đầu dưỡng sinh & massage cặp đôi', desc: 'Thư giãn toàn thân với hương thảo mộc dịu nhẹ để xua tan mọi mệt mỏi sau tuần làm việc.', venues: ['Bống Spa Gội Đầu Dưỡng Sinh — Hà Nội', 'Hạ Spa Massage & Gội Đầu — TP.HCM', 'Spa Thảo Mộc Đà Lạt — Đà Lạt', 'Herbal Spa — Đà Nẵng'] },
+      { id: 'tt45', mode: 'love', group: 'close', icon: '🎨', type: 'workshop', title: 'Vẽ tranh lên túi Tote hoặc áo thun đôi', desc: 'Tự thiết kế họa tiết độc quyền lên túi vải để cả hai cùng mang theo mỗi lần đi chơi.', venues: ['Tote Bag Workshop Cầu Giấy — Hà Nội', 'Craft Box Studio — TP.HCM', 'Xưởng Vẽ Túi Vải Đà Lạt — Đà Lạt', 'Danang Craft Corner — Đà Nẵng'] },
+      { id: 'tt46', mode: 'love', group: 'close', icon: '🍷', type: 'dinner', title: 'Bữa tối lãng mạn dưới ánh nến', desc: 'Diện trang phục thật chỉn chu và tận hưởng bữa tối sang trọng kỷ niệm ngày đặc biệt.', venues: ['Salmonoid — Hà Nội', 'The Deck Saigon — TP.HCM', 'Le Rabelais Dalat Palace — Đà Lạt', 'Waterfront Danang — Đà Nẵng'] },
+      { id: 'tt47', mode: 'love', group: 'close', icon: '🧩', type: 'home', title: 'Ghép tranh Jigsaw 1000 mảnh tại nhà', desc: 'Trải tấm bìa lớn giữa sàn nhà và cùng nhau kiên nhẫn ghép hoàn chỉnh bức tranh phong cảnh.', venues: ['Tại nhà (Tranh ghép 1000 mảnh)', 'Tại nhà (Tranh ghép hình tròn vũ trụ)', 'Tại nhà (Tranh ghép ảnh của hai đứa)'] },
+      { id: 'tt48', mode: 'love', group: 'close', icon: '🌊', type: 'beach', title: 'Dạo biển đêm nghe tiếng sóng vỗ', desc: 'Đi chân trần trên cát mịn, lắng nghe tiếng sóng rì rào và kể cho nhau nghe những ước mơ.', venues: ['Biển Đồ Sơn / Cát Bà — Hải Phòng', 'Biển Vũng Tàu — Bà Rịa Vũng Tàu', 'Hồ Tuyền Lâm về đêm — Đà Lạt', 'Bãi biển Mỹ Khê — Đà Nẵng'] },
+      { id: 'tt49', mode: 'love', group: 'close', icon: '🍱', type: 'home', title: 'Cùng chuẩn bị hộp cơm Bento xinh xắn', desc: 'Tạo hình cơm nắm gấu trúc, trứng cuộn và rau củ đầy màu sắc để mang đi dã ngoại.', venues: ['Tại nhà (Làm cơm nắm Onigiri)', 'Tại nhà (Làm kimbap cuộn nhiều màu)', 'Tại nhà (Làm sandwich trái cây kiểu Nhật)'] },
+      { id: 'tt50', mode: 'love', group: 'close', icon: '🎡', type: 'park', title: 'Chơi tàu lượn siêu tốc cảm giác mạnh', desc: 'Cùng hét thật to trên những vòng xoáy trên cao để giải tỏa mọi căng thẳng.', venues: ['Công viên Thiên Đường Bảo Sơn — Hà Nội', 'Khu du lịch Suối Tiên — TP.HCM', 'Đường trượt Datanla — Đà Lạt', 'Bà Nà Hills Fantasy Park — Đà Nẵng'] },
+      { id: 'tt51', mode: 'love', group: 'close', icon: '🧘', type: 'sport', title: 'Tập Yoga đôi hoặc giãn cơ tại nhà', desc: 'Cùng thực hiện các tư thế giữ thăng bằng đôi giúp tăng sự kết nối và dẻo dai.', venues: ['Tại nhà (Couple Yoga cơ bản)', 'Tại nhà (Giãn cơ buổi sáng)', 'Trung tâm Yoga Cộng Đồng — TP.HCM'] },
+      { id: 'tt52', mode: 'love', group: 'close', icon: '🍸', type: 'bar', title: 'Hidden Cocktail Bar ấm cúng tối muộn', desc: 'Tìm cánh cửa bí mật dẫn vào quán bar nhỏ nhắn với những ly cocktail pha chế theo tâm trạng.', venues: ['Polite & Co — Hà Nội', 'The Alley Cocktail Bar — TP.HCM', 'The Fog Bar — Đà Lạt', 'On The Radio Lounge — Đà Nẵng'] },
+      { id: 'tt53', mode: 'love', group: 'close', icon: '🎠', type: 'fair', title: 'Chơi trò chơi hội chợ & ném vòng', desc: 'Cảm giác hoài niệm tuổi thơ với trò ném phi tiêu, bắn bóng bay và giành phần thưởng cho người yêu.', venues: ['Hội chợ Công viên Thống Nhất — Hà Nội', 'Công viên Lê Thị Riêng — TP.HCM', 'Quảng trường Lâm Viên — Đà Lạt', 'Công viên Châu Á — Đà Nẵng'] },
+      { id: 'tt54', mode: 'love', group: 'close', icon: '📸', type: 'home', title: 'Tự setup góc chụp ảnh Lookbook tại nhà', desc: 'Dùng đèn hoàng hôn mini, phông vải trắng và tự bấm máy lưu lại những tấm ảnh cực tình.', venues: ['Tại nhà (Chụp với đèn hoàng hôn)', 'Tại nhà (Concept đồ ngủ đôi dễ thương)', 'Tại nhà (Chụp bóng đổ nghệ thuật)'] },
+      { id: 'tt55', mode: 'love', group: 'close', icon: '🚗', type: 'drive', title: 'Lái xe dạo phố đêm bật playlist chung', desc: 'Hạ nhẹ cửa kính đón gió đêm mát rượi và cùng hát theo những bài hát yêu thích của hai đứa.', venues: ['Cung đường Hoàng Diệu - Phan Đình Phùng — Hà Nội', 'Đại lộ Võ Văn Kiệt & Thủ Thiêm — TP.HCM', 'Đường Trần Hưng Đạo — Đà Lạt', 'Đường Bạch Đằng ven sông Hàn — Đà Nẵng'] },
+      { id: 'tt56', mode: 'love', group: 'close', icon: '🍨', type: 'home', title: 'Tự làm Bingsu / Kem trái cây tại nhà', desc: 'Xay đá tuyết mịn, thêm xoài chín, dâu tây và sữa đặc cho buổi chiều hè mát lạnh.', venues: ['Tại nhà (Bingsu xoài sữa dừa)', 'Tại nhà (Kem chuối socola)', 'Tại nhà (Sữa chua trân châu)'] },
+      { id: 'tt57', mode: 'love', group: 'close', icon: '💌', type: 'home', title: 'Đêm hỏi đáp 36 câu hỏi kết nối sâu sắc', desc: 'Thắp một ngọn nến thơm, pha hai ly trà ấm và lắng nghe những chia sẻ chân thành nhất từ đối phương.', venues: ['Tại nhà (36 câu hỏi tình yêu)', 'Tại nhà (Kể lại ấn tượng lần đầu gặp)', 'Tại nhà (Lập Bucket List năm tới)'] },
+
+      // ==================== 🥳 BẠN BÈ — 🔥 QUẨY & GIẢI TRÍ (35 ý tưởng) ====================
+      { id: 'bq01', mode: 'friends', group: 'party', icon: '🔐', type: 'escape', title: 'Escape Room giải mật mã đồng đội', desc: 'Cả nhóm cùng phân chia nhiệm vụ, giải đố hóc búa và chạy đua với thời gian để thoát hiểm.', venues: ['Miss Terry Escape Rooms — Hà Nội', 'Lost Escape Room — TP.HCM', 'Dalat Mystery Room — Đà Lạt', 'Escape In Time — Đà Nẵng'] },
+      { id: 'bq02', mode: 'friends', group: 'party', icon: '🏎️', type: 'kart', title: 'Đua xe Go-Kart phân định tay lái lụa', desc: 'Lập bảng xếp hạng tốc độ cho cả hội bạn và xem ai là tay đua cừ khôi nhất nhóm.', venues: ['Hanoi Super Karting — Hà Nội', 'FRV Go Kart Đại Nam — TP.HCM', 'Đường đua Kart Đà Lạt — Đà Lạt', 'Danang Karting — Đà Nẵng'] },
+      { id: 'bq03', mode: 'friends', group: 'party', icon: '🔫', type: 'laser', title: 'Bắn súng sơn / Laser Tag chia phe', desc: 'Chia hai đội đối kháng trong mê cung ánh sáng neon kịch tính như game hành động thực tế.', venues: ['Laser Tag Vincom Mega Mall — Hà Nội', 'The BCR Paintball & Laser — TP.HCM', 'Khu bắn súng sơn Đà Lạt — Đà Lạt', 'Helio Laser Zone — Đà Nẵng'] },
+      { id: 'bq04', mode: 'friends', group: 'party', icon: '🎤', type: 'karaoke', title: 'Karaoke xuyên màn đêm không ngại lệch tông', desc: 'Lên list nhạc quẩy từ nhạc trẻ, rap đến bolero và cầm mic truyền tay nhau không nghỉ.', venues: ['Karaoke Kingdom — Hà Nội', 'iCool Karaoke — TP.HCM', 'Karaoke Phố Núi — Đà Lạt', 'Karaoke King — Đà Nẵng'] },
+      { id: 'bq05', mode: 'friends', group: 'party', icon: '🎳', type: 'bowling', title: 'Bowling chia đội phạt nước', desc: 'Chia đội ném bowling, cổ vũ ầm ĩ mỗi cú Strike và tính điểm cực gay cấn.', venues: ['Hero World Royal City — Hà Nội', 'PowerBowl Diamond Plaza — TP.HCM', 'Dalat Bowling Center — Đà Lạt', 'Vincom Plaza Bowling — Đà Nẵng'] },
+      { id: 'bq06', mode: 'friends', group: 'party', icon: '🤸', type: 'jump', title: 'Bạt nhún Jump Arena quẩy hết sức', desc: 'Thi úp rổ trên bạt nhún, đấu gậy thăng bằng và lộn nhào vào bể xốp cười nghiêng ngả.', venues: ['Jump Arena Tăng Bạt Hổ — Hà Nội', 'Jump Arena Him Lam — TP.HCM', 'Khu vận động liên hoàn — Đà Lạt', 'Jump Zone — Đà Nẵng'] },
+      { id: 'bq07', mode: 'friends', group: 'party', icon: '🖥️', type: 'cyber', title: 'Net cỏ / Cyber Game đồng đội leo rank', desc: 'Ngồi dàn máy cấu hình khủng sát cánh bên nhau giao tranh tổng và hò hét ăn mừng.', venues: ['Vikings Gaming — Hà Nội', 'Spartacus Gaming Center — TP.HCM', 'Cyber Core Đà Lạt — Đà Lạt', 'Rio Cyber Gaming — Đà Nẵng'] },
+      { id: 'bq08', mode: 'friends', group: 'party', icon: '🐺', type: 'boardgame', title: 'Boardgame Ma Sói / Uno / Mèo Nổ', desc: 'Những màn lập luận căng thẳng, lật mặt phút chót khiến cả bàn cười không ngớt.', venues: ['The Root Board Game Cafe — Hà Nội', 'NoxJoy Station — TP.HCM', 'Dalat Boardgame House — Đà Lạt', 'Bàn Cờ Cafe — Đà Nẵng'] },
+      { id: 'bq09', mode: 'friends', group: 'party', icon: '🎱', type: 'billiard', title: 'Bi-a lỗ xuyên trưa chém gió', desc: 'Làm vài cơ bi-a giao lưu, trêu chọc những pha đánh hụt và tận hưởng không khí cực thoải mái.', venues: ['Peri Pool Arena — Hà Nội', 'Pro Billiards Club — TP.HCM', 'CLB Bi-a Đà Lạt — Đà Lạt', 'King Billiards — Đà Nẵng'] },
+      { id: 'bq10', mode: 'friends', group: 'party', icon: '⛸️', type: 'skate', title: 'Trượt băng / Patin cùng đồng bọn', desc: 'Kéo nhau thành hàng dài trên sân băng và thi xem ai giữ thăng bằng giỏi nhất.', venues: ['Vincom Ice Rink Royal City — Hà Nội', 'Vincom Ice Rink Landmark 81 — TP.HCM', 'Sân Patin Hồ Xuân Hương — Đà Lạt', 'Vincom Ice Rink — Đà Nẵng'] },
+      { id: 'bq11', mode: 'friends', group: 'party', icon: '🏹', type: 'archery', title: 'Bắn cung đối kháng nhóm bạn', desc: 'Thử thách độ tập trung và so điểm xem ai có tài thiện xạ đỉnh nhất hội.', venues: ['CLB Bắn Cung Hà Nội — Hà Nội', 'CLB Bắn Cung Quận 1 — TP.HCM', 'Khu bắn cung Đà Lạt — Đà Lạt', 'CLB Bắn Cung Đà Nẵng — Đà Nẵng'] },
+      { id: 'bq12', mode: 'friends', group: 'party', icon: '⚽', type: 'sport', title: 'Cầu lông / Pickleball / Bóng đá phủi', desc: 'Vận động ra mồ hôi sảng khoái rồi cả nhóm kéo nhau ra quán nước vỉa hè chém gió.', venues: ['Sân Cầu Lông & Bóng Đá Cầu Giấy — Hà Nội', 'Sân Pickleball Quận 2 — TP.HCM', 'Sân Thể Thao Đà Lạt — Đà Lạt', 'Sân Thể Thao Tiên Sơn — Đà Nẵng'] },
+      { id: 'bq13', mode: 'friends', group: 'party', icon: '🤪', type: 'photo', title: 'Chụp photobooth nhóm lầy lội', desc: 'Chen chúc cả hội vào buồng chụp, đội mũ thú nhồi bông và tạo những biểu cảm khó đỡ nhất.', venues: ['Life Four Cuts — Hà Nội', 'Haru Film Photobooth — TP.HCM', 'Photo Object — Đà Lạt', 'Photo Time — Đà Nẵng'] },
+      { id: 'bq14', mode: 'friends', group: 'party', icon: '🕹️', type: 'arcade', title: 'Khu vui chơi Arcade & Gắp thú', desc: 'Đổi xu chơi bóng rổ, đập chuột, nhảy Audition và gom vé đổi quà kỷ niệm cho cả hội.', venues: ['Timezone Aeon Mall Hà Đông — Hà Nội', 'Timezone Estella Place — TP.HCM', 'Khu vui chơi Big C — Đà Lạt', 'Helio Center — Đà Nẵng'] },
+      { id: 'bq15', mode: 'friends', group: 'party', icon: '🎢', type: 'park', title: 'Đi công viên nước & công viên giải trí', desc: 'Trượt ống nước khổng lồ và la hét hết cỡ trên các trò chơi cảm giác mạnh.', venues: ['Công viên nước Hồ Tây — Hà Nội', 'Công viên nước Đầm Sen — TP.HCM', 'Khu du lịch Datanla — Đà Lạt', 'Bà Nà Hills Fantasy Park — Đà Nẵng'] },
+      { id: 'bq16', mode: 'friends', group: 'party', icon: '🏕️', type: 'camping', title: 'Cắm trại / Glamping ngoại ô', desc: 'Dựng lều giữa rừng thông hoặc ven hồ, nướng gà và đàn hát thâu đêm suốt sáng.', venues: ['Sóc Sơn / Đồng Mô — Hà Nội', 'Hồ Trị An — Đồng Nai', 'Đồi Đa Phú — Đà Lạt', 'Hòa Bắc Camping — Đà Nẵng'] },
+      { id: 'bq17', mode: 'friends', group: 'party', icon: '🛵', type: 'roadtrip', title: 'Phượt xe máy săn mây / đón bình minh', desc: 'Lên xe nổ máy theo đoàn, băng qua những cung đường xanh và dừng chân check-in mọi góc đẹp.', venues: ['Ba Vì / Tam Đảo — Hà Nội', 'Hồ Cốc / Cần Giờ — TP.HCM', 'Cung đường Tà Nung - Cầu Đất — Đà Lạt', 'Bán đảo Sơn Trà - Đèo Hải Vân — Đà Nẵng'] },
+      { id: 'bq18', mode: 'friends', group: 'party', icon: '🎨', type: 'workshop', title: 'Workshop làm gốm / vẽ tranh nhóm', desc: 'Mỗi đứa tự tạo một tác phẩm mang dấu ấn riêng và so xem ai khéo tay nhất nhóm.', venues: ['Chi Pottery Studio — Hà Nội', 'Tipsy Art Studio — TP.HCM', 'Xưởng Gốm Đà Lạt — Đà Lạt', 'Làng Gốm Thanh Hà — Hội An'] },
+      { id: 'bq19', mode: 'friends', group: 'party', icon: '🛶', type: 'outdoor', title: 'Chèo SUP / Kayak đua thuyền nhóm', desc: 'Tổ chức cuộc đua chèo thuyền mini trên mặt hồ và tận hưởng làn gió mát lành.', venues: ['CLB SUP Hồ Tây — Hà Nội', 'Bến chèo SUP Thảo Điền — TP.HCM', 'Hồ Tuyền Lâm — Đà Lạt', 'Bãi biển Mân Thái — Đà Nẵng'] },
+      { id: 'bq20', mode: 'friends', group: 'party', icon: '🌕', type: 'home', title: 'Chơi Ma Sói tại nhà xuyên đêm', desc: 'Tắt đèn phòng khách, bật nhạc kịch tính và bắt đầu những màn suy luận cân não của cả hội.', venues: ['Tại nhà (Bộ bài Ma Sói Ultimate)', 'Tại nhà (Boardgame Avalon / Exploding Kittens)', 'Tại nhà (Truth or Dare hội bạn)'] },
+      { id: 'bq21', mode: 'friends', group: 'party', icon: '👻', type: 'home', title: 'Đêm phim kinh dị tại nhà', desc: 'Tắt hết đèn, trùm chăn chung và cùng hét vang nhà mỗi pha jumpscare bất ngờ.', venues: ['Tại nhà (Marathon phim kinh dị Á - Âu)', 'Tại nhà (Phim trinh thám giật gân)', 'Tại nhà (Xem phim kèm bắp rang bơ)'] },
+      { id: 'bq22', mode: 'friends', group: 'party', icon: '🎮', type: 'home', title: 'Đêm giải đấu FIFA / PES / Switch tại nhà', desc: 'Tụ tập tại nhà một đứa, bốc thăm chia bảng đấu loại trực tiếp cực kỳ náo nhiệt.', venues: ['Tại nhà (Giải đấu EA FC / PES)', 'Tại nhà (Mario Kart 4 người)', 'Tại nhà (Overcooked hỗn loạn)'] },
+      { id: 'bq23', mode: 'friends', group: 'party', icon: '🎶', type: 'concert', title: 'Đi concert / show nhạc sống sôi động', desc: 'Cùng hòa giọng theo hàng nghìn khán giả và cháy hết mình với nghệ sĩ yêu thích.', venues: ['Cung Điền Kinh Mỹ Đình — Hà Nội', 'Nhà thi đấu Phú Thọ / SECC — TP.HCM', 'Mây Lang Thang — Đà Lạt', 'Cung Thể Thao Tiên Sơn — Đà Nẵng'] },
+      { id: 'bq24', mode: 'friends', group: 'party', icon: '🏚️', type: 'thrill', title: 'Khám phá nhà ma cùng cả hội', desc: 'Đẩy đứa nhát nhất đi đầu hàng và cười ngất với những màn giật mình kinh điển.', venues: ['Nhà Ma Thiên Đường Bảo Sơn — Hà Nội', 'Nhà Ma Suối Tiên — TP.HCM', 'Crazy House — Đà Lạt', 'Nhà Ma Helio — Đà Nẵng'] },
+      { id: 'bq25', mode: 'friends', group: 'party', icon: '👕', type: 'thrift', title: 'Dạo chợ đêm săn đồ si độc lạ', desc: 'Lục tìm những món đồ vintage giá hạt dẻ và phối đồ cho nhau ngay tại quầy.', venues: ['Chợ đồ si Đông Tác — Hà Nội', 'Chợ đồ si Hoàng Hoa Thám — TP.HCM', 'Chợ đồ cũ Đà Lạt — Đà Lạt', 'Chợ phiên Sông Hàn — Đà Nẵng'] },
+      { id: 'bq26', mode: 'friends', group: 'party', icon: '🏊', type: 'villa', title: 'Thuê homestay / villa tiệc bể bơi', desc: 'Lập quỹ nhóm thuê căn villa ngoại ô có bể bơi, bàn bi-a và bếp nướng BBQ cuối tuần.', venues: ['Villa Sóc Sơn / Ba Vì — Hà Nội', 'Villa Thảo Điền / Hồ Tràm — TP.HCM', 'Villa Đồi Thông Đà Lạt — Đà Lạt', 'Villa Ven Biển Sơn Trà — Đà Nẵng'] },
+      { id: 'bq27', mode: 'friends', group: 'party', icon: '🧗', type: 'climb', title: 'Leo núi nhân tạo trong nhà', desc: 'Thử thách sức bền và cổ vũ nhau chinh phục từng vách đá đầy màu sắc.', venues: ['VietClimb Tây Hồ — Hà Nội', 'Vertical Academy Thảo Điền — TP.HCM', 'Khu leo núi mạo hiểm — Đà Lạt', 'Danang Climbing Wall — Đà Nẵng'] },
+      { id: 'bq28', mode: 'friends', group: 'party', icon: '⛳', type: 'golf', title: 'Chơi Mini Golf nhóm thử độ khéo léo', desc: 'Thi xem ai đưa bóng vào lỗ với ít gậy nhất qua các đường golf cực kỳ sáng tạo.', venues: ['Golfzon Park — Hà Nội', 'Holey Moley Golf Club — TP.HCM', 'Sân Golf Mini Đà Lạt — Đà Lạt', 'Indoor Golf — Đà Nẵng'] },
+      { id: 'bq29', mode: 'friends', group: 'party', icon: '💥', type: 'rage', title: 'Xả stress tại phòng đập phá Rage Room', desc: 'Mặc đồ bảo hộ, cầm gậy giải tỏa mọi áp lực học hành công việc một cách an toàn.', venues: ['Smash Room Hà Nội — Hà Nội', 'Rage Room Sài Gòn — TP.HCM', 'Khu giải trí phức hợp — Đà Nẵng'] },
+      { id: 'bq30', mode: 'friends', group: 'party', icon: '📺', type: 'sportsbar', title: 'Xem bóng đá / Esports màn hình lớn', desc: 'Tụ tập cổ vũ đội tuyển yêu thích với không khí bùng nổ như đang ngồi trên khán đài.', venues: ['Phố Bia Tạ Hiện — Hà Nội', 'Phố đi bộ Nguyễn Huệ / Bùi Viện — TP.HCM', 'Quán Cafe Bóng Đá Đà Lạt — Đà Lạt', 'On The Radio — Đà Nẵng'] },
+      { id: 'bq31', mode: 'friends', group: 'party', icon: '🥽', type: 'vr', title: 'Bắn Zombie thực tế ảo VR 4 người', desc: 'Đứng chung đấu trường ảo, yểm trợ lưng cho nhau và la hét vang cả trung tâm thương mại.', venues: ['VR Game Center — Hà Nội', 'VR Plus Vincom — TP.HCM', 'Helio VR Zone — Đà Nẵng'] },
+      { id: 'bq32', mode: 'friends', group: 'party', icon: '🚴', type: 'bike', title: 'Đạp xe / Chạy bộ sáng sớm quanh hồ', desc: 'Hẹn nhau dậy sớm vận động đón bình minh rồi kéo cả đội đi ăn sáng hoành tráng.', venues: ['Vòng quanh Hồ Tây — Hà Nội', 'Khu đô thị Sala — TP.HCM', 'Vòng quanh Hồ Xuân Hương — Đà Lạt', 'Cung đường biển Mỹ Khê — Đà Nẵng'] },
+      { id: 'bq33', mode: 'friends', group: 'party', icon: '👨‍🍳', type: 'home', title: 'Thi nấu ăn MasterChef phiên bản hội bạn', desc: 'Chia đội bốc thăm nguyên liệu bí mật và chấm điểm món ăn của nhau tại nhà.', venues: ['Tại nhà (Thử thách nấu ăn 45 phút)', 'Tại nhà (Thi cuốn nem / làm bánh)', 'Tại nhà (Tiệc tự làm Pizza)'] },
+      { id: 'bq34', mode: 'friends', group: 'party', icon: '💃', type: 'home', title: 'Thi nhảy Just Dance tại nhà', desc: 'Cả nhóm đứng trước màn hình nhảy theo điệu nhạc sôi động và chấm điểm xem ai dẻo nhất.', venues: ['Tại nhà (Just Dance nhóm 4 người)', 'Tại nhà (Cover vũ đạo K-Pop)', 'Tại nhà (Quay clip TikTok cả hội)'] },
+      { id: 'bq35', mode: 'friends', group: 'party', icon: '🎯', type: 'arcade', title: 'Phi tiêu điện tử & chơi game Pub', desc: 'Vừa nhâm nhi đồ uống mát lạnh vừa thi phóng phi tiêu tính điểm đầy kịch tính.', venues: ['Darts Club Tây Hồ — Hà Nội', 'Darts Bar Quận 1 — TP.HCM', 'The Fog Bar — Đà Lạt', 'On The Radio — Đà Nẵng'] },
+
+      // ==================== 🥳 BẠN BÈ — 🍜 ĂN UỐNG & CHILL (30 ý tưởng) ====================
+      { id: 'bc01', mode: 'friends', group: 'chill', icon: '🍲', type: 'hotpot', title: 'Lẩu nướng vỉa hè / Buffet nướng', desc: 'Quây quần bên bếp nướng xèo xèo và nồi lẩu sôi sùng tục, cập nhật đủ mọi chuyện trên đời.', venues: ['Lẩu Nướng Bà Oanh / Wang Buk — Hà Nội', 'Kichi-Kichi / GoGi House — TP.HCM', 'Tiệm Nướng Thương Nhớ — Đà Lạt', 'Lẩu Nướng Đà Nẵng — Đà Nẵng'] },
+      { id: 'bc02', mode: 'friends', group: 'chill', icon: '🍢', type: 'streetfood', title: 'Food tour ăn sập chợ đêm', desc: 'Càn quét bánh tráng trộn, nem nướng, chè thái và đủ món ngon bổ rẻ trong một buổi tối.', venues: ['Chợ đêm Phố Cổ / Ngõ Tự Do — Hà Nội', 'Chợ Hồ Thị Kỷ — TP.HCM', 'Chợ Đêm Đà Lạt — Đà Lạt', 'Chợ Cồn / Chợ đêm Sơn Trà — Đà Nẵng'] },
+      { id: 'bc03', mode: 'friends', group: 'chill', icon: '🍋', type: 'street', title: 'Trà chanh chém gió phố cổ / vỉa hè', desc: 'Vài chiếc ghế nhựa, đĩa hướng dương cùng ly trà chanh mát lạnh là đủ cho buổi tụ họp chân ái.', venues: ['Trà chanh Nhà Thờ Lớn — Hà Nội', 'Cà phê bệt Nhà Thờ Đức Bà — TP.HCM', 'Quảng trường Lâm Viên — Đà Lạt', 'Trà chanh Bạch Đằng — Đà Nẵng'] },
+      { id: 'bc04', mode: 'friends', group: 'chill', icon: '💻', type: 'study', title: 'Cafe chạy deadline / học nhóm', desc: 'Hẹn nhau ra quán cafe ổ cắm đầy đủ, vừa làm bài tập vừa tiếp thêm động lực cho nhau.', venues: ['The Coffee House / Tranquil — Hà Nội', 'Three O’Clock — TP.HCM', 'An Cafe — Đà Lạt', '43 Factory Coffee — Đà Nẵng'] },
+      { id: 'bc05', mode: 'friends', group: 'chill', icon: '🌃', type: 'rooftop', title: 'Cafe rooftop ngắm thành phố', desc: 'Chọn bàn ngoài trời lộng gió, chụp ảnh nhóm lung linh và tận hưởng buổi tối thư thái.', venues: ['Trill Rooftop Cafe — Hà Nội', 'Chạng Vạng / Khói Rooftop — TP.HCM', 'Tiệm Cà Phê Hoàng Hôn Chiều — Đà Lạt', 'Sky36 / Top Bar — Đà Nẵng'] },
+      { id: 'bc06', mode: 'friends', group: 'chill', icon: '🐚', type: 'seafood', title: 'Quán ốc vỉa hè lai rai', desc: 'Gọi đầy bàn ốc hương, ngao hấp sả, nem chua rán và ngồi tám chuyện từ chiều đến tối.', venues: ['Phố Ốc Đinh Liệt / Tống Duy Tân — Hà Nội', 'Khu Ốc Vĩnh Khánh Quận 4 — TP.HCM', 'Ốc Nhồi Thịt 33 — Đà Lạt', 'Hải Sản Năm Đảnh — Đà Nẵng'] },
+      { id: 'bc07', mode: 'friends', group: 'chill', icon: '🥘', type: 'buffet', title: 'Buffet Tokpokki / Lẩu băng chuyền', desc: 'Tự tay pha nước sốt tokbokki theo công thức bí truyền của nhóm và ăn no căng bụng.', venues: ['Dookki Việt Nam — Hà Nội', 'Dookki / Manwah — TP.HCM', 'Buffet Lẩu Rau Leguda — Đà Lạt', 'Dookki Vincom — Đà Nẵng'] },
+      { id: 'bc08', mode: 'friends', group: 'chill', icon: '🥟', type: 'dimsum', title: 'Dimsum / Ẩm thực Trung Hoa', desc: 'Gọi đầy bàn xửng hấp nóng hổi, chân gà tàu xì và bánh bao kim sa tan chảy.', venues: ['FengHuang / Dimsum Corner — Hà Nội', 'Baoz Dimsum — TP.HCM', 'Điểm Tâm Phố Núi — Đà Lạt', 'Crystal Jade — Đà Nẵng'] },
+      { id: 'bc09', mode: 'friends', group: 'chill', icon: '🧋', type: 'milktea', title: 'Trà sữa & bánh tráng trộn', desc: 'Vừa hút trà sữa trân châu vừa nhâm nhi bánh tráng trộn và đấu trí mấy ván Uno.', venues: ['Phê La / Koi Thé — Hà Nội', 'Phúc Long / Gong Cha — TP.HCM', 'Tiệm Trà Sữa Phố Núi — Đà Lạt', 'Trà Sữa Bông — Đà Nẵng'] },
+      { id: 'bc10', mode: 'friends', group: 'chill', icon: '🎸', type: 'acoustic', title: 'Cafe acoustic chill cuối tuần', desc: 'Gọi đồ uống nhẹ, yêu cầu ban nhạc hát bài tủ của nhóm và cùng đung đưa theo giai điệu.', venues: ['Trixie Cafe — Hà Nội', 'Yoko Cafe — TP.HCM', 'Lululola Show — Đà Lạt', 'On The Radio — Đà Nẵng'] },
+      { id: 'bc11', mode: 'friends', group: 'chill', icon: '🧺', type: 'picnic', title: 'Picnic bãi cỏ chiều tà', desc: 'Mua gà rán, snack và nước ngọt trải bạt ngồi dưới tán cây hóng gió chiều.', venues: ['Công viên Thống Nhất / Yên Sở — Hà Nội', 'Công viên Vinhomes Central Park — TP.HCM', 'Bãi cỏ Hồ Xuân Hương — Đà Lạt', 'Công viên Biển Đông — Đà Nẵng'] },
+      { id: 'bc12', mode: 'friends', group: 'chill', icon: '🍖', type: 'home', title: 'BBQ tự nướng tại nhà / sân thượng', desc: 'Tự ướp thịt xiên, nướng bắp và bật loa nhạc chill suốt buổi tối cuối tuần.', venues: ['Tại nhà (Tiệc BBQ sân thượng)', 'Tại nhà (Nướng thịt ba chỉ cuốn rau)', 'Tại nhà (Tiệc lẩu tự nấu)'] },
+      { id: 'bc13', mode: 'friends', group: 'chill', icon: '🥖', type: 'breakfast', title: 'Ăn sáng bún phở cuối tuần', desc: 'Tụ họp từ sáng sớm làm bát phở nóng hổi rồi kéo nhau đi uống cà phê trứng.', venues: ['Phở Bát Đàn & Cafe Giảng — Hà Nội', 'Phở Hòa Pasteur — TP.HCM', 'Bánh Mì Xíu Mại Hoàng Diệu — Đà Lạt', 'Bún Chả Cá Bà Lữ — Đà Nẵng'] },
+      { id: 'bc14', mode: 'friends', group: 'chill', icon: '🌿', type: 'garden', title: 'Khám phá quán cafe ẩn mình (Hidden gem)', desc: 'Lần theo con ngõ nhỏ tìm đến quán cafe sân vườn yên bình tách biệt khỏi phố xá ồn ào.', venues: ['Maison de Blanc — Hà Nội', 'Du Miên Garden Cafe — TP.HCM', 'Still Cafe — Đà Lạt', 'Nia Coffee — Đà Nẵng'] },
+      { id: 'bc15', mode: 'friends', group: 'chill', icon: '🍰', type: 'dessert', title: 'Tiệm bánh ngọt & trà chiều', desc: 'Cùng thưởng thức set bánh ngọt nhiều tầng và chụp bộ ảnh check-in xinh xắn.', venues: ['Villa Des Fleurs — Hà Nội', 'Partea English Tearoom — TP.HCM', 'Tiệm Bánh Cối Xay Gió — Đà Lạt', 'BonPas Bakery — Đà Nẵng'] },
+      { id: 'bc16', mode: 'friends', group: 'chill', icon: '🍲', type: 'hotpot', title: 'Lẩu gà lá é / Lẩu riêu cua bắp bò', desc: 'Trời se lạnh mà cả hội quây quần bên nồi lẩu nghi ngút khói thì đúng bài.', venues: ['Lẩu Riêu Cua Bắp Bò Phó Đức Chính — Hà Nội', 'Lẩu Gà Lá É Phú Yên — TP.HCM', 'Lẩu Gà Lá É Tao Ngộ — Đà Lạt', 'Lẩu Ếch Đà Nẵng — Đà Nẵng'] },
+      { id: 'bc17', mode: 'friends', group: 'chill', icon: '🍡', type: 'snack', title: 'Chè & ăn vặt cổng trường', desc: 'Tụ tập thưởng thức đủ loại xiên chiên giòn rụm, nem chua rán và bát chè mát lạnh.', venues: ['Khu ăn vặt Hồ Đắc Di / Chè Bốn Mùa — Hà Nội', 'Chè Mâm Khánh Vy — TP.HCM', 'Kem Bơ Thanh Thảo — Đà Lạt', 'Chè Liên Đà Nẵng — Đà Nẵng'] },
+      { id: 'bc18', mode: 'friends', group: 'chill', icon: '🌙', type: 'home', title: 'Đêm tâm sự đêm khuya tại nhà', desc: 'Pha mì gói trứng lòng đào lúc nửa đêm và kể cho nhau nghe mọi chuyện thầm kín.', venues: ['Tại nhà (Tiệc mì cay nửa đêm)', 'Tại nhà (Uống trà sữa & tâm sự)', 'Tại nhà (Xem lại ảnh kỷ niệm cũ)'] },
+      { id: 'bc19', mode: 'friends', group: 'chill', icon: '🌅', type: 'sunset', title: 'Ngắm hoàng hôn bờ hồ / cầu Long Biên / bến Bạch Đằng', desc: 'Chạy xe ra bờ hồ đón gió chiều, chụp vài tấm ảnh ngược sáng cực nghệ cho cả nhóm.', venues: ['Hồ Tây & Cầu Long Biên — Hà Nội', 'Bến Bạch Đằng & Thủ Thiêm — TP.HCM', 'Hồ Xuân Hương — Đà Lạt', 'Cầu Thuận Phước — Đà Nẵng'] },
+      { id: 'bc20', mode: 'friends', group: 'chill', icon: '📚', type: 'book', title: 'Dạo đường sách & mua sách cũ', desc: 'Mỗi đứa tìm một cuốn truyện tranh hoặc tiểu thuyết cũ và trao đổi cho nhau đọc.', venues: ['Phố Sách 19/12 & Đường Láng — Hà Nội', 'Đường Sách Nguyễn Văn Bình — TP.HCM', 'Tiệm Sách Cũ Đà Lạt — Đà Lạt', 'Đông Tây Book & Coffee — Đà Nẵng'] },
+      { id: 'bc21', mode: 'friends', group: 'chill', icon: '🍻', type: 'pub', title: 'Quán nhậu / Bia thủ công chill tối', desc: 'Cạn ly bia mát lạnh, thưởng thức đồ nhắm ngon miệng và chia sẻ những câu chuyện vui buồn.', venues: ['Pasteur Street Brewing — Hà Nội', 'BiaCraft Artisan Ales — TP.HCM', 'Tiệm Nướng Thương Nhớ — Đà Lạt', '7 Bridges Brewing Co. — Đà Nẵng'] },
+      { id: 'bc22', mode: 'friends', group: 'chill', icon: '🍜', type: 'latenight', title: 'Ăn đêm phở gánh / xôi / cháo sườn', desc: 'Lượn phố lúc nửa đêm tìm bát cháo sườn nóng hổi hoặc gói xôi xéo thơm lừng.', venues: ['Cháo sườn Huyền Anh Đồng Xuân — Hà Nội', 'Xôi Gà Bà Chiểu — TP.HCM', 'Sữa đậu nành Tăng Bạt Hổ — Đà Lạt', 'Cháo trắng hột vịt muối — Đà Nẵng'] },
+      { id: 'bc23', mode: 'friends', group: 'chill', icon: '☕', type: 'street', title: 'Cà phê bệt ngắm phố phường nhộn nhịp', desc: 'Ngồi bệt trên bậc thềm dưới tán cây cổ thụ, nhâm nhi cà phê sữa đá và ngắm dòng xe qua lại.', venues: ['Cà phê phố cổ Hàng Gai — Hà Nội', 'Cà phê bệt Công viên 30/4 — TP.HCM', 'Cà phê Tùng Khu Hòa Bình — Đà Lạt', 'Cà phê vỉa hè Yên Bái — Đà Nẵng'] },
+      { id: 'bc24', mode: 'friends', group: 'chill', icon: '🍛', type: 'food', title: 'Thưởng thức ẩm thực Thái Lan cay nồng', desc: 'Đổi vị với gỏi đu đủ ba khía, pad Thái, sườn cay khổng lồ và trà sữa Thái đỏ.', venues: ['Koh Yam Thai Kitchen — Hà Nội', 'Somtum Thai — TP.HCM', 'Khap Bun Kha — Đà Lạt', 'Kin Kin Thai Food — Đà Nẵng'] },
+      { id: 'bc25', mode: 'friends', group: 'chill', icon: '🎪', type: 'market', title: 'Chợ phiên cuối tuần ăn uống & mua sắm', desc: 'Dạo một vòng các gian hàng ăn uống sáng tạo và săn phụ kiện xinh xắn.', venues: ['Complex 01 — Hà Nội', 'The Box Market — TP.HCM', 'Still Cafe Market — Đà Lạt', 'Chợ Phiên Sông Hàn — Đà Nẵng'] },
+      { id: 'bc26', mode: 'friends', group: 'chill', icon: '🥗', type: 'vegan', title: 'Bữa trưa quán chay thanh đạm đổi gió', desc: 'Thanh lọc cơ thể sau những bữa tiệc thịt nướng bằng thực đơn chay sáng tạo đẹp mắt.', venues: ['Vị Lai / Ưu Đàm Chay — Hà Nội', 'Hum Vegetarian / Pi Vegetarian — TP.HCM', 'Nhà Hàng Chay Từ Hạnh — Đà Lạt', 'Chay An Lạc Tâm — Đà Nẵng'] },
+      { id: 'bc27', mode: 'friends', group: 'chill', icon: '🌽', type: 'street', title: 'Nướng khoai / bắp ven đường tối muộn', desc: 'Quây quần bên bếp than hồng ấm áp, cầm bắp ngô nướng mỡ hành thơm phức.', venues: ['Ngô nướng cầu Long Biên — Hà Nội', 'Bắp nướng bơ Hồ Con Rùa — TP.HCM', 'Khoai nướng Chợ Đêm — Đà Lạt', 'Ngô nướng ven sông Hàn — Đà Nẵng'] },
+      { id: 'bc28', mode: 'friends', group: 'chill', icon: '🦉', type: '24h', title: 'Cafe mở 24/7 tâm sự xuyên đêm', desc: 'Những câu chuyện sâu lắng nhất thường bắt đầu sau 12 giờ đêm tại quán cafe thức cùng thành phố.', venues: ['Xofa Café & Bistro — Hà Nội', 'Three O’Clock / Thức Coffee — TP.HCM', 'Tiệm Cà Phê Đêm Đà Lạt — Đà Lạt', '24/7 Coffee Đà Nẵng — Đà Nẵng'] },
+      { id: 'bc29', mode: 'friends', group: 'chill', icon: '🥬', type: 'food', title: 'Bún đậu mắm tôm mẹt đầy ú ụ', desc: 'Đậu mơ rán giòn, chả cốm dẻo thơm, thịt chân giò luộc cùng bát mắm tôm đánh bông cực cuốn.', venues: ['Bún Đậu Trung Hương Ngõ Phất Lộc — Hà Nội', 'Bún Đậu A Chảnh — TP.HCM', 'Bún Đậu Phố Núi — Đà Lạt', 'Bún Đậu Gia Di — Đà Nẵng'] },
+      { id: 'bc30', mode: 'friends', group: 'chill', icon: '🥞', type: 'food', title: 'Bánh xèo / Nem lụi cuốn mỏi tay', desc: 'Bánh xèo vỏ giòn rụm cuốn cùng rau sống tươi xanh và nước chấm đậu phộng béo ngậy.', venues: ['Bánh Xèo Đội Cấn — Hà Nội', 'Bánh Xèo 46A Đinh Công Tráng — TP.HCM', 'Nem Nướng Bà Hùng — Đà Lạt', 'Bánh Xèo Bà Dưỡng — Đà Nẵng'] }
+    ];
+
+    /* =========================================================================
+       2. TRẠNG THÁI ỨNG DỤNG & LƯU TRỮ LOCALSTORAGE (SHUFFLE-BAG NGẦM)
+       ========================================================================= */
+    const STORAGE_KEYS = {
+      bags: 'hndd_shuffle_bags_v3',
+      history: 'hndd_recent_history_v3',
+      favorites: 'hndd_favorites_v3',
+      customSpots: 'hndd_custom_spots_v3',
+      venueRotations: 'hndd_venue_rot_v3'
+    };
+
+    function readStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    const REGION_LIST = [
+      { id: 'all', label: 'Toàn quốc', keyword: '' },
+      { id: 'hanoi', label: 'Hà Nội', keyword: 'Hà Nội' },
+      { id: 'hcm', label: 'TP.HCM', keyword: 'TP.HCM' },
+      { id: 'danang', label: 'Đà Nẵng', keyword: 'Đà Nẵng|Hội An' },
+      { id: 'dalat', label: 'Đà Lạt', keyword: 'Đà Lạt' },
+      { id: 'home', label: 'Tại nhà', keyword: 'Tại nhà' }
+    ];
+
+    const state = {
+      mode: 'love',           // 'love' | 'friends'
+      subGroup: 'all',        // 'all' | 'new' | 'close' | 'party' | 'chill'
+      region: 'all',          // 'all' | 'hanoi' | 'hcm' | 'danang' | 'dalat' | 'home'
+      isSpinning: false,
+      currentIdea: null,
+      highlightedVenueIdx: 0,
+      // Trạng thái riêng của Modal Danh sách
+      modalMode: 'love',      // 'love' | 'friends' | 'favs'
+      modalSubGroup: 'all',
+      modalRegion: 'all',
+      modalQuery: '',
+      // Dữ liệu bền vững
+      bags: readStorage(STORAGE_KEYS.bags, {}),
+      history: readStorage(STORAGE_KEYS.history, { ideas: [], venues: [], types: [] }),
+      favorites: readStorage(STORAGE_KEYS.favorites, []),
+      customSpots: readStorage(STORAGE_KEYS.customSpots, {}),
+      venueRotations: readStorage(STORAGE_KEYS.venueRotations, {})
+    };
+
+    /* =========================================================================
+       3. HIỆU ỨNG ÂM THANH NHẸ BẰNG WEB AUDIO API (KHÔNG TẢI NGOÀI)
+       ========================================================================= */
+    let audioCtx = null;
+    function getAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playClickChime(phase) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      if (phase === 'coin') {
+        [987.77, 1318.51].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.3);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.32);
+        });
+      } else if (phase === 'swirl') {
+        for (let i = 0; i < 5; i++) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(360 + i * 90, now + i * 0.09);
+          gain.gain.setValueAtTime(0.055, now + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.09);
+          osc.stop(now + i * 0.09 + 0.09);
+        }
+      } else if (phase === 'reveal') {
+        [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.055);
+          gain.gain.setValueAtTime(0.001, now + i * 0.055);
+          gain.gain.exponentialRampToValueAtTime(0.1, now + i * 0.055 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.055 + 0.52);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.055);
+          osc.stop(now + i * 0.055 + 0.55);
+        });
+      }
+    }
+
+    /* =========================================================================
+       4. LỌC DỮ LIỆU & THUẬT TOÁN SHUFFLE-BAG CHỐNG TRÙNG LẶP NGẦM
+       ========================================================================= */
+    function matchesRegionFilter(idea, regionId) {
+      if (regionId === 'all') return true;
+      if (regionId === 'home') {
+        return idea.type === 'home' || idea.venues.some((v) => v.toLowerCase().includes('tại nhà'));
+      }
+      const reg = REGION_LIST.find((r) => r.id === regionId);
+      if (!reg || !reg.keyword) return true;
+      const keywords = reg.keyword.split('|');
+      return idea.venues.some((v) => keywords.some((kw) => v.includes(kw)));
+    }
+
+    function getFilteredIdeas(mode, subGroup, region) {
+      return IDEAS_DB.filter((item) => {
+        if (item.mode !== mode) return false;
+        if (subGroup !== 'all' && item.group !== subGroup) return false;
+        if (!matchesRegionFilter(item, region)) return false;
+        return true;
+      });
+    }
+
+    function getVenuesForRegion(idea, regionId = state.region) {
+      if (regionId === 'all' || regionId === 'home') return idea.venues;
+      const reg = REGION_LIST.find((r) => r.id === regionId);
+      if (!reg || !reg.keyword) return idea.venues;
+      const keywords = reg.keyword.split('|');
+      const matched = idea.venues.filter((v) => keywords.some((kw) => v.includes(kw)));
+      return matched.length > 0 ? matched : idea.venues;
+    }
+
+    function shuffleList(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function drawNextIdea() {
+      const pool = getFilteredIdeas(state.mode, state.subGroup, state.region);
+      if (pool.length === 0) return { idea: IDEAS_DB[0], venueIdx: 0 };
+
+      const bagKey = `${state.mode}__${state.subGroup}__${state.region}`;
+      const validIds = new Set(pool.map((i) => i.id));
+      let bag = Array.isArray(state.bags[bagKey]) ? state.bags[bagKey].filter((id) => validIds.has(id)) : [];
+
+      if (bag.length === 0) {
+        bag = shuffleList(pool.map((i) => i.id));
+      }
+
+      const candidates = bag.map((id) => pool.find((item) => item.id === id)).filter(Boolean);
+
+      let targetSubGroup = null;
+      if (state.subGroup === 'all') {
+        const groups = state.mode === 'love' ? ['new', 'close'] : ['party', 'chill'];
+        const picked = groups[Math.floor(Math.random() * groups.length)];
+        if (candidates.some((c) => c.group === picked)) targetSubGroup = picked;
+      }
+
+      let chosen = candidates[0];
+      let bestScore = -Infinity;
+
+      candidates.forEach((cand) => {
+        let score = Math.random() * 12;
+        if (targetSubGroup && cand.group === targetSubGroup) score += 26;
+
+        const ideaPos = state.history.ideas.indexOf(cand.id);
+        score += ideaPos === -1 ? 60 : -(45 - ideaPos) * 2.4;
+
+        const typePos = state.history.types.indexOf(cand.type);
+        score += typePos === -1 ? 20 : -(5 - typePos) * 8;
+
+        const venues = getVenuesForRegion(cand);
+        const curVenue = venues[(state.venueRotations[cand.id] || 0) % venues.length];
+        const venuePos = state.history.venues.indexOf(curVenue);
+        score += venuePos === -1 ? 16 : -(35 - venuePos) * 1.4;
+
+        if (score > bestScore) {
+          bestScore = score;
+          chosen = cand;
+        }
+      });
+
+      // Cập nhật túi Shuffle-Bag ngầm
+      state.bags[bagKey] = bag.filter((id) => id !== chosen.id);
+      writeStorage(STORAGE_KEYS.bags, state.bags);
+
+      // Xoay vòng địa điểm nổi bật cho ý tưởng này
+      const venuesList = getVenuesForRegion(chosen);
+      const prevIdx = typeof state.venueRotations[chosen.id] === 'number' ? state.venueRotations[chosen.id] : -1;
+      const nextIdx = (prevIdx + 1) % venuesList.length;
+      state.venueRotations[chosen.id] = nextIdx;
+      writeStorage(STORAGE_KEYS.venueRotations, state.venueRotations);
+
+      const selectedVenue = venuesList[nextIdx] || chosen.venues[0];
+      state.history.ideas = [chosen.id, ...state.history.ideas.filter((x) => x !== chosen.id)].slice(0, 45);
+      state.history.venues = [selectedVenue, ...state.history.venues.filter((x) => x !== selectedVenue)].slice(0, 35);
+      state.history.types = [chosen.type, ...state.history.types.filter((x) => x !== chosen.type)].slice(0, 5);
+      writeStorage(STORAGE_KEYS.history, state.history);
+
+      return { idea: chosen, venueIdx: nextIdx };
+    }
+
+    /* =========================================================================
+       5. HIỂN THỊ BẦU TRỜI, VIÊN NANG TRONG LỒNG & BỘ LỌC TRANG CHÍNH
+       ========================================================================= */
+    function renderSkyFloaters() {
+      const container = document.getElementById('skyFloaters');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const symbols = state.mode === 'love'
+        ? ['💜', '❤️', '🩷', '💕', '✨']
+        : ['✨', '⭐', '🎉', '💫', '🎈'];
+
+      for (let i = 0; i < 16; i++) {
+        const span = document.createElement('span');
+        span.className = 'sky-floater-item';
+        span.textContent = symbols[i % symbols.length];
+        span.style.left = `${(i * 6.2 + (i % 3) * 2.1) % 96}%`;
+        span.style.setProperty('--fsz', `${14 + (i % 4) * 4}px`);
+        span.style.setProperty('--fdur', `${11 + (i % 5) * 2.3}s`);
+        span.style.setProperty('--fdelay', `${-(i * 1.1)}s`);
+        container.appendChild(span);
+      }
+    }
+
+    function renderInnerCapsules() {
+      const container = document.getElementById('innerCapsules');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const palette = state.mode === 'love'
+        ? ['#ff7eb3', '#c084fc', '#fbbf24', '#34d399', '#38bdf8', '#fb7185']
+        : ['#38bdf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa', '#fb923c'];
+
+      const positions = [
+        [24, 78, -22], [41, 82, 15], [59, 81, -12], [76, 77, 24],
+        [20, 62, 18], [36, 65, -28], [52, 64, 12], [68, 66, -18], [82, 61, 26],
+        [26, 47, -15], [44, 49, 22], [62, 48, -24], [76, 46, 14],
+        [34, 34, 19], [52, 33, -16], [68, 35, 25]
+      ];
+
+      positions.forEach(([x, y, rot], idx) => {
+        const ball = document.createElement('div');
+        ball.className = 'gacha-capsule';
+        ball.style.setProperty('--cx', `${x}%`);
+        ball.style.setProperty('--cy', `${y}%`);
+        ball.style.setProperty('--crot', `${rot}deg`);
+        ball.style.setProperty('--ccolor', palette[idx % palette.length]);
+        ball.style.setProperty('--vx', `${(idx % 2 === 0 ? 1 : -1) * (24 + (idx % 4) * 9)}px`);
+        ball.style.setProperty('--vy', `${-46 - (idx % 3) * 18}px`);
+        ball.style.setProperty('--vx2', `${(idx % 2 === 0 ? -1 : 1) * (22 + (idx % 3) * 10)}px`);
+        ball.style.setProperty('--vy2', `${-36 - (idx % 4) * 14}px`);
+        container.appendChild(ball);
+      });
+    }
+
+    function getSubGroupItems(mode) {
+      if (mode === 'love') {
+        return [
+          { id: 'all', iconHtml: '<span>✨</span>', label: 'Tất cả' },
+          { id: 'new', iconHtml: '<span class="fx-purple-heart">💜</span>', label: 'Mới quen' },
+          { id: 'close', iconHtml: '<span class="fx-red-heart">❤️</span>', label: 'Thân thiết' }
+        ];
+      }
+      return [
+        { id: 'all', iconHtml: '<span>✨</span>', label: 'Tất cả' },
+        { id: 'party', iconHtml: '<span class="fx-party-fire">🔥</span>', label: 'Quẩy & Giải trí' },
+        { id: 'chill', iconHtml: '<span class="fx-chill-bowl">🍜</span>', label: 'Ăn uống & Chill' }
+      ];
+    }
+
+    function renderMainFilters() {
+      const subRow = document.getElementById('subGroupRow');
+      const regRow = document.getElementById('regionRow');
+      if (!subRow || !regRow) return;
+
+      subRow.innerHTML = '';
+      getSubGroupItems(state.mode).forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `subgroup-chip${state.subGroup === item.id ? ' is-active' : ''}`;
+        btn.innerHTML = `${item.iconHtml}<span>${item.label}</span>`;
+        btn.addEventListener('click', () => {
+          state.subGroup = item.id;
+          renderMainFilters();
+        });
+        subRow.appendChild(btn);
+      });
+
+      regRow.innerHTML = '';
+      REGION_LIST.forEach((reg) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `region-chip${state.region === reg.id ? ' is-active' : ''}`;
+        btn.textContent = reg.label;
+        btn.addEventListener('click', () => {
+          state.region = reg.id;
+          renderMainFilters();
+        });
+        regRow.appendChild(btn);
+      });
+    }
+
+    function setMainMode(newMode) {
+      if (state.mode === newMode) return;
+      state.mode = newMode;
+      state.subGroup = 'all';
+
+      document.body.classList.toggle('mode-friends', newMode === 'friends');
+      document.getElementById('btnModeLove')?.classList.toggle('is-active-love', newMode === 'love');
+      document.getElementById('btnModeFriends')?.classList.toggle('is-active-friends', newMode === 'friends');
+
+      const crownIcon = document.getElementById('crownGemIcon');
+      const coinIcon = document.getElementById('goldCoinIcon');
+      if (crownIcon) crownIcon.textContent = newMode === 'love' ? '💖' : '⭐';
+      if (coinIcon) coinIcon.textContent = newMode === 'love' ? '💛' : '⭐';
+
+      renderSkyFloaters();
+      renderInnerCapsules();
+      renderMainFilters();
+    }
+
+    function syncFavCountBadge() {
+      const badge = document.getElementById('headerFavCount');
+      if (badge) badge.textContent = String(state.favorites.length);
+    }
+
+    /* =========================================================================
+       6. HIỆU ỨNG QUAY GACHA 3 GIAI ĐOẠN (0-550ms -> 550-1150ms -> 1150ms+)
+       ========================================================================= */
+    function launchExplosionSparks() {
+      const layer = document.getElementById('explosionLayer');
+      if (!layer) return;
+      layer.innerHTML = '';
+
+      const sparks = state.mode === 'love'
+        ? ['💜', '❤️', '✨', '🌸', '💖', '🎉']
+        : ['⭐', '🎉', '✨', '🔥', '💫', '🎊'];
+
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement('span');
+        el.className = 'explosion-spark';
+        el.textContent = sparks[i % sparks.length];
+        const angle = (Math.PI * 2 * i) / 28 + Math.random() * 0.22;
+        const distance = 115 + Math.random() * 175;
+        el.style.setProperty('--ex', `${Math.cos(angle) * distance}px`);
+        el.style.setProperty('--ey', `${Math.sin(angle) * distance - 22}px`);
+        el.style.setProperty('--erot', `${(Math.random() - 0.5) * 420}deg`);
+        layer.appendChild(el);
+      }
+
+      setTimeout(() => {
+        layer.innerHTML = '';
+      }, 1250);
+    }
+
+    function runGachaSequence() {
+      if (state.isSpinning) return;
+      state.isSpinning = true;
+
+      closeResultCard();
+
+      const machine = document.getElementById('gachaMachine3d');
+      const openBtn = document.getElementById('btnOpenGacha');
+      const ejectCap = document.getElementById('ejectCapsuleFx');
+      const burstFlash = document.getElementById('radialBurstFlash');
+
+      if (openBtn) openBtn.disabled = true;
+
+      const drawn = drawNextIdea();
+
+      // Giai đoạn 1 (0 - 550ms): Bỏ xu vàng, xoay cần 360°, rung lắc & khuấy viên nang
+      machine?.classList.remove('spin-stage-1', 'spin-stage-2');
+      void machine?.offsetWidth;
+      machine?.classList.add('spin-stage-1');
+      playClickChime('coin');
+
+      // Giai đoạn 2 (550 - 1150ms): Xoáy lốc tốc độ cao, hào quang bừng sáng, cửa thả mở
+      setTimeout(() => {
+        machine?.classList.remove('spin-stage-1');
+        machine?.classList.add('spin-stage-2');
+        playClickChime('swirl');
+      }, 550);
+
+      // Giai đoạn 3 (1150ms+): Bung chớp sáng, nổ hạt tim/sao & hiện thẻ kết quả
+      setTimeout(() => {
+        machine?.classList.remove('spin-stage-2');
+
+        if (ejectCap) {
+          ejectCap.classList.remove('is-active');
+          void ejectCap.offsetWidth;
+          ejectCap.classList.add('is-active');
+        }
+        if (burstFlash) {
+          burstFlash.classList.remove('is-active');
+          void burstFlash.offsetWidth;
+          burstFlash.classList.add('is-active');
+        }
+
+        launchExplosionSparks();
+        playClickChime('reveal');
+      }, 1150);
+
+      setTimeout(() => {
+        ejectCap?.classList.remove('is-active');
+        burstFlash?.classList.remove('is-active');
+        if (openBtn) openBtn.disabled = false;
+        state.isSpinning = false;
+
+        showResultCard(drawn.idea, drawn.venueIdx);
+      }, 1480);
+    }
+
+    /* =========================================================================
+       7. THẺ KẾT QUẢ BỒNG BỀNH & ĐỊA ĐIỂM GỢI Ý LINH HOẠT
+       ========================================================================= */
+    function buildGroupBadgeInfo(group) {
+      if (group === 'new') {
+        return { cls: 'badge-pill b-purple', html: '<span class="fx-purple-heart">💜</span><span>Mới quen</span>' };
+      }
+      if (group === 'close') {
+        return { cls: 'badge-pill', html: '<span class="fx-red-heart">❤️</span><span>Thân thiết</span>' };
+      }
+      if (group === 'party') {
+        return { cls: 'badge-pill b-fire', html: '<span class="fx-party-fire">🔥</span><span>Quẩy & Giải trí</span>' };
+      }
+      return { cls: 'badge-pill b-chill', html: '<span class="fx-chill-bowl">🍜</span><span>Ăn uống & Chill</span>' };
+    }
+
+    function buildGoogleMapsUrl(venueText, fallbackTitle) {
+      const cleaned = venueText.replace(/^Tại nhà\s*\(?|\)$/g, '').trim();
+      const query = venueText.startsWith('Tại nhà') ? fallbackTitle : (cleaned || fallbackTitle);
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    function showResultCard(idea, venueIdx = 0) {
+      state.currentIdea = idea;
+      const venuesList = getVenuesForRegion(idea, state.region);
+      state.highlightedVenueIdx = Math.min(venueIdx, Math.max(0, venuesList.length - 1));
+
+      const badge = document.getElementById('resBadgePill');
+      const badgeInfo = buildGroupBadgeInfo(idea.group);
+      if (badge) {
+        badge.className = badgeInfo.cls;
+        badge.innerHTML = badgeInfo.html;
+      }
+
+      const iconEl = document.getElementById('resActivityIcon');
+      const titleEl = document.getElementById('resTitle');
+      const descEl = document.getElementById('resDesc');
+      const generalMapsLink = document.getElementById('locMapsGeneralLink');
+      const customField = document.getElementById('customSpotField');
+      const pillsWrap = document.getElementById('venuePillsWrap');
+
+      if (iconEl) iconEl.textContent = idea.icon;
+      if (titleEl) titleEl.textContent = idea.title;
+      if (descEl) descEl.textContent = idea.desc;
+      if (generalMapsLink) {
+        generalMapsLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(idea.title)}`;
+      }
+      if (customField) {
+        customField.value = state.customSpots[idea.id] || '';
+      }
+
+      if (pillsWrap) {
+        pillsWrap.innerHTML = '';
+        venuesList.forEach((venue, idx) => {
+          const a = document.createElement('a');
+          a.className = `venue-link-chip${idx === state.highlightedVenueIdx ? ' is-highlighted' : ''}`;
+          a.href = buildGoogleMapsUrl(venue, idea.title);
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.innerHTML = `<span>${idx === state.highlightedVenueIdx ? '✨' : '📍'}</span><span>${venue}</span>`;
+          pillsWrap.appendChild(a);
+        });
+      }
+
+      syncResultFavButton();
+      document.getElementById('resultBackdrop')?.classList.add('is-open');
+    }
+
+    function closeResultCard() {
+      document.getElementById('resultBackdrop')?.classList.remove('is-open');
+    }
+
+    function syncResultFavButton() {
+      const btn = document.getElementById('btnToggleFavRes');
+      if (!btn || !state.currentIdea) return;
+      const isFav = state.favorites.includes(state.currentIdea.id);
+      btn.classList.toggle('is-faved', isFav);
+      btn.textContent = isFav ? '❤️' : '🤍';
+    }
+
+    function toggleFavoriteById(ideaId) {
+      if (state.favorites.includes(ideaId)) {
+        state.favorites = state.favorites.filter((id) => id !== ideaId);
+      } else {
+        state.favorites = [ideaId, ...state.favorites];
+      }
+      writeStorage(STORAGE_KEYS.favorites, state.favorites);
+      syncFavCountBadge();
+      syncResultFavButton();
+    }
+
+    /* =========================================================================
+       8. MODAL DANH SÁCH Ý TƯỞNG & YÊU THÍCH (BỐ CỤC LƯỚI THẺ MÂY ĐẦY ĐỦ)
+       ========================================================================= */
+    function openListModal(initialTab = 'love') {
+      state.modalMode = initialTab;
+      state.modalSubGroup = 'all';
+      state.modalRegion = state.region;
+      state.modalQuery = '';
+
+      const searchInput = document.getElementById('modalSearchInput');
+      const clearBtn = document.getElementById('btnClearSearch');
+      if (searchInput) searchInput.value = '';
+      clearBtn?.classList.remove('is-visible');
+
+      syncModalTabs();
+      renderModalFilters();
+      renderModalGrid();
+
+      document.getElementById('listModalOverlay')?.classList.add('is-open');
+    }
+
+    function closeListModal() {
+      document.getElementById('listModalOverlay')?.classList.remove('is-open');
+    }
+
+    function syncModalTabs() {
+      document.getElementById('modalTabLove')?.classList.toggle('is-active', state.modalMode === 'love');
+      document.getElementById('modalTabFriends')?.classList.toggle('is-active', state.modalMode === 'friends');
+      document.getElementById('modalTabFavs')?.classList.toggle('is-active', state.modalMode === 'favs');
+
+      const heading = document.getElementById('modalHeadingTitle');
+      if (heading) {
+        heading.textContent = state.modalMode === 'favs' ? '💖 Danh sách yêu thích' : '📋 Danh sách ý tưởng';
+      }
+
+      const filtersArea = document.getElementById('modalFiltersArea');
+      if (filtersArea) {
+        filtersArea.style.display = state.modalMode === 'favs' ? 'none' : 'flex';
+      }
+    }
+
+    function renderModalFilters() {
+      const subRow = document.getElementById('modalSubGroupRow');
+      const regRow = document.getElementById('modalRegionRow');
+      if (!subRow || !regRow) return;
+
+      const targetMode = state.modalMode === 'friends' ? 'friends' : 'love';
+      subRow.innerHTML = '';
+      getSubGroupItems(targetMode).forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `subgroup-chip${state.modalSubGroup === item.id ? ' is-active' : ''}`;
+        btn.innerHTML = `${item.iconHtml}<span>${item.label}</span>`;
+        btn.addEventListener('click', () => {
+          state.modalSubGroup = item.id;
+          renderModalFilters();
+          renderModalGrid();
+        });
+        subRow.appendChild(btn);
+      });
+
+      regRow.innerHTML = '';
+      REGION_LIST.forEach((reg) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `region-chip${state.modalRegion === reg.id ? ' is-active' : ''}`;
+        btn.textContent = reg.label;
+        btn.addEventListener('click', () => {
+          state.modalRegion = reg.id;
+          renderModalFilters();
+          renderModalGrid();
+        });
+        regRow.appendChild(btn);
+      });
+    }
+
+    function getRegionSummaryLabel(idea) {
+      const hasHome = idea.type === 'home' || idea.venues.some((v) => v.toLowerCase().includes('tại nhà'));
+      if (hasHome && idea.venues.every((v) => v.toLowerCase().includes('tại nhà'))) {
+        return 'Tại nhà';
+      }
+      return 'Toàn quốc';
+    }
+
+    function renderModalGrid() {
+      const grid = document.getElementById('modalCardsGrid');
+      if (!grid) return;
+
+      let items = [];
+      if (state.modalMode === 'favs') {
+        items = IDEAS_DB.filter((item) => state.favorites.includes(item.id));
+      } else {
+        items = getFilteredIdeas(state.modalMode, state.modalSubGroup, state.modalRegion);
+      }
+
+      const q = state.modalQuery.trim().toLowerCase();
+      if (q) {
+        items = items.filter((item) => {
+          const customNote = (state.customSpots[item.id] || '').toLowerCase();
+          return (
+            item.title.toLowerCase().includes(q) ||
+            item.desc.toLowerCase().includes(q) ||
+            customNote.includes(q) ||
+            item.venues.some((v) => v.toLowerCase().includes(q))
+          );
+        });
+      }
+
+      grid.innerHTML = '';
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 34px 16px; color: var(--text-muted); font-size: 0.9rem;">
+            ${state.modalMode === 'favs'
+              ? 'Bạn chưa lưu ý tưởng yêu thích nào. Hãy bấm biểu tượng 🤍 trên thẻ kết quả hoặc trong danh sách nhé!'
+              : 'Không tìm thấy hoạt động hay địa điểm phù hợp với từ khóa bạn đang tìm.'}
+          </div>
+        `;
+        return;
+      }
+
+      items.forEach((item, index) => {
+        const isFav = state.favorites.includes(item.id);
+        const badgeInfo = buildGroupBadgeInfo(item.group);
+        const regionLabel = state.modalMode !== 'favs' && state.modalRegion !== 'all'
+          ? (REGION_LIST.find((r) => r.id === state.modalRegion)?.label || 'Toàn quốc')
+          : getRegionSummaryLabel(item);
+        const venuesToDisplay = state.modalMode !== 'favs'
+          ? getVenuesForRegion(item, state.modalRegion)
+          : item.venues;
+        const customSpot = state.customSpots[item.id];
+
+        const card = document.createElement('div');
+        card.className = 'list-cloud-card';
+        card.style.setProperty('--stagger', `${Math.min(index * 24, 360)}ms`);
+
+        const venueChipsHtml = venuesToDisplay.slice(0, 3).map((v) => {
+          const href = buildGoogleMapsUrl(v, item.title);
+          return `<a class="lcc-venue-chip" href="${href}" target="_blank" rel="noopener noreferrer">📍 ${v}</a>`;
+        }).join('');
+
+        card.innerHTML = `
+          <div>
+            <div class="lcc-top">
+              <div class="lcc-badges">
+                <span class="${badgeInfo.cls}" style="padding: 4px 10px; font-size: 0.74rem;">${badgeInfo.html}</span>
+                <span class="lcc-region-tag">${regionLabel}</span>
+              </div>
+              <button type="button" class="lcc-fav-btn" data-role="fav" aria-label="Yêu thích">${isFav ? '❤️' : '🤍'}</button>
+            </div>
+
+            <div class="lcc-body" style="margin-top: 10px;">
+              <div class="lcc-icon">${item.icon}</div>
+              <div>
+                <h3 class="lcc-title">${item.title}</h3>
+                <p class="lcc-desc">${item.desc}</p>
+              </div>
+            </div>
+
+            <div class="lcc-venues" style="margin-top: 10px;">
+              ${venueChipsHtml}
+            </div>
+
+            ${customSpot ? `<div class="lcc-custom-note" style="margin-top: 8px;">📌 Điểm hẹn riêng: ${customSpot}</div>` : ''}
+          </div>
+
+          <div class="lcc-footer">
+            <button type="button" class="lcc-choose-btn" data-role="pick">Chọn</button>
+          </div>
+        `;
+
+        card.querySelector('[data-role="fav"]')?.addEventListener('click', () => {
+          toggleFavoriteById(item.id);
+          renderModalGrid();
+        });
+
+        card.querySelector('[data-role="pick"]')?.addEventListener('click', () => {
+          closeListModal();
+          if (state.mode !== item.mode) {
+            setMainMode(item.mode);
+          }
+          showResultCard(item, 0);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    /* =========================================================================
+       9. KHỞI TẠO SỰ KIỆN KHI TẢI TRANG
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSkyFloaters();
+      renderInnerCapsules();
+      renderMainFilters();
+      syncFavCountBadge();
+
+      // Chuyển đổi 2 chế độ 💕 Tình yêu & 🥳 Bạn bè
+      document.getElementById('btnModeLove')?.addEventListener('click', () => setMainMode('love'));
+      document.getElementById('btnModeFriends')?.addEventListener('click', () => setMainMode('friends'));
+
+      // Nút mở máy Gacha duy nhất ("Mở") & nút "Mở tiếp"
+      document.getElementById('btnOpenGacha')?.addEventListener('click', runGachaSequence);
+      document.getElementById('btnOpenNext')?.addEventListener('click', runGachaSequence);
+
+      // Thẻ kết quả bồng bềnh
+      document.getElementById('btnCloseResult')?.addEventListener('click', closeResultCard);
+      document.getElementById('resultBackdrop')?.addEventListener('click', (e) => {
+        if (e.target.id === 'resultBackdrop') closeResultCard();
+      });
+      document.getElementById('btnToggleFavRes')?.addEventListener('click', () => {
+        if (state.currentIdea) toggleFavoriteById(state.currentIdea.id);
+      });
+      document.getElementById('btnOpenListFromRes')?.addEventListener('click', () => {
+        closeResultCard();
+        openListModal(state.mode);
+      });
+      document.getElementById('customSpotField')?.addEventListener('input', (e) => {
+        if (!state.currentIdea) return;
+        const val = e.target.value.trim();
+        if (val) {
+          state.customSpots[state.currentIdea.id] = val;
+        } else {
+          delete state.customSpots[state.currentIdea.id];
+        }
+        writeStorage(STORAGE_KEYS.customSpots, state.customSpots);
+      });
+
+      // Thanh đầu trang: Danh sách & Yêu thích
+      document.getElementById('openListBtn')?.addEventListener('click', () => openListModal(state.mode));
+      document.getElementById('openFavListBtn')?.addEventListener('click', () => openListModal('favs'));
+      document.getElementById('btnCloseListModal')?.addEventListener('click', closeListModal);
+      document.getElementById('listModalOverlay')?.addEventListener('click', (e) => {
+        if (e.target.id === 'listModalOverlay') closeListModal();
+      });
+
+      // Các tab bên trong Modal Danh sách
+      document.getElementById('modalTabLove')?.addEventListener('click', () => {
+        state.modalMode = 'love';
+        state.modalSubGroup = 'all';
+        syncModalTabs();
+        renderModalFilters();
+        renderModalGrid();
+      });
+      document.getElementById('modalTabFriends')?.addEventListener('click', () => {
+        state.modalMode = 'friends';
+        state.modalSubGroup = 'all';
+        syncModalTabs();
+        renderModalFilters();
+        renderModalGrid();
+      });
+      document.getElementById('modalTabFavs')?.addEventListener('click', () => {
+        state.modalMode = 'favs';
+        syncModalTabs();
+        renderModalGrid();
+      });
+
+      // Tìm kiếm & xóa nhanh từ khóa trong Modal Danh sách
+      const searchInput = document.getElementById('modalSearchInput');
+      const clearSearchBtn = document.getElementById('btnClearSearch');
+      searchInput?.addEventListener('input', (e) => {
+        state.modalQuery = e.target.value;
+        clearSearchBtn?.classList.toggle('is-visible', state.modalQuery.length > 0);
+        renderModalGrid();
+      });
+      clearSearchBtn?.addEventListener('click', () => {
+        state.modalQuery = '';
+        if (searchInput) {
+          searchInput.value = '';
+          searchInput.focus();
+        }
+        clearSearchBtn?.classList.remove('is-visible');
+        renderModalGrid();
+      });
+
+      // Hỗ trợ phím Escape để đóng thẻ kết quả hoặc modal danh sách
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeResultCard();
+          closeListModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
